@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile | stranchos's electronics</title>
+</head>
+<body>
+    <h1>My Profile</h1>
+
+    <p>Welcome, {{ user.first_name }}!</p>
+
+    <p>Username: {{ user.username }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>First name: {{ user.first_name }}</p>
+    <p>Last name: {{ user.last_name }}</p>
+
+    <a href="{% url 'accounts:profile_edit' %}">
+        Edit profile
+    </a>
+
+    <a href="{% url 'accounts:password_change' %}">
+        Change password
+    </a>
+
+    <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+</body>
+</html>

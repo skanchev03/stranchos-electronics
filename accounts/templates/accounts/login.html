@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | stranchos's electronics</title>
+</head>
+<body>
+    <h1>Log in</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit">Log in</button>
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="{% url 'accounts:register' %}">Register</a>
+    </p>
+
+    <p>
+        <a href="{% url 'accounts:password_reset' %}">
+            Forgot your password?
+        </a>
+    </p>
+
+</body>
+</html>
