@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% if category %}
+        {{ category.current_translations.0.name }}
+    {% else %}
+        {% trans "Products" %}
+    {% endif %}
+    | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container">
+
+    {% if category %}
+        <div class="page-heading">
+            <h1>{{ category.current_translations.0.name }}</h1>
+            <p>{{ category.current_translations.0.description }}</p>
+        </div>
+    {% endif %}
+
+    <div class="product-grid">
+        {% for product in products %}
+            {% with translation=product.current_translations.0 %}
+                <article class="product-card">
+
+                    {% with primary_image=product.images.all.0 %}
+                        {% if primary_image %}
+                            <img
+                                src="{{ primary_image.image.url }}"
+                                alt="{{ primary_image.alt_text|default:translation.name }}"
+                                class="product-image"
+                            >
+                        {% else %}
+                            <div class="product-image-placeholder">
+                                {% trans "No image available" %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+
+                    <div class="product-card-content">
+                        {% if translation %}
+                            <h2>{{ translation.name }}</h2>
+                        {% endif %}
+
+                        <p class="product-brand">{{ product.brand }}</p>
+
+                        {% if product.sale_price %}
+                            <p class="product-price">
+                                <span class="original-price">{{ product.price }} €</span>
+                                <strong>{{ product.sale_price }} €</strong>
+                            </p>
+                        {% else %}
+                            <p class="product-price">
+                                <strong>{{ product.price }} €</strong>
+                            </p>
+                        {% endif %}
+                    </div>
+
+                </article>
+            {% endwith %}
+        {% empty %}
+            <p>{% trans "No products found in this category." %}</p>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+        <nav class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">
+                    {% trans "Previous" %}
+                </a>
+            {% endif %}
+
+            <span>
+                {% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}
+                    Page {{ current }} of {{ total }}
+                {% endblocktrans %}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">
+                    {% trans "Next" %}
+                </a>
+            {% endif %}
+        </nav>
+    {% endif %}
+
+</section>
+{% endblock %}

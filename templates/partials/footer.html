@@ -1,0 +1,19 @@
+{% load i18n %}
+
+<footer class="site-footer">
+    <div class="container footer-content">
+
+        <div>
+            <a href="/" class="footer-brand">strancho's electronics</a>
+            <p>{% trans "Your destination for technology and gaming." %}</p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; {% now "Y" %} strancho's electronics.
+                {% trans "All rights reserved." %}
+            </p>
+        </div>
+
+    </div>
+</footer>

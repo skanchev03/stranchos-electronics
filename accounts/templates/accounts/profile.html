@@ -1,31 +1,60 @@
+{% extends 'base.html' %}
+{% load i18n %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>My Profile | stranchos's electronics</title>
-</head>
-<body>
-    <h1>My Profile</h1>
+{% block title %}{% trans "My Profile" %} | strancho's electronics{% endblock %}
 
-    <p>Welcome, {{ user.first_name }}!</p>
+{% block content %}
+<section class="container profile-container">
 
-    <p>Username: {{ user.username }}</p>
-    <p>Email: {{ user.email }}</p>
-    <p>First name: {{ user.first_name }}</p>
-    <p>Last name: {{ user.last_name }}</p>
+    <div class="profile-card">
+        <div class="profile-header">
+            <h1>{% trans "My Profile" %}</h1>
+            <p>
+                {% blocktrans with first_name=user.first_name %}
+                    Welcome, {{ first_name }}!
+                {% endblocktrans %}
+            </p>
+        </div>
 
-    <a href="{% url 'accounts:profile_edit' %}">
-        Edit profile
-    </a>
+        <div class="profile-details">
+            <div class="profile-detail">
+                <span>{% trans "Username" %}</span>
+                <strong>{{ user.username }}</strong>
+            </div>
 
-    <a href="{% url 'accounts:password_change' %}">
-        Change password
-    </a>
+            <div class="profile-detail">
+                <span>{% trans "Email" %}</span>
+                <strong>{{ user.email }}</strong>
+            </div>
 
-    <form method="post" action="{% url 'accounts:logout' %}">
-        {% csrf_token %}
-        <button type="submit">Log out</button>
-    </form>
-</body>
-</html>
+            <div class="profile-detail">
+                <span>{% trans "First name" %}</span>
+                <strong>{{ user.first_name|default:"—" }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>{% trans "Last name" %}</span>
+                <strong>{{ user.last_name|default:"—" }}</strong>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary">
+                {% trans "Edit profile" %}
+            </a>
+
+            <a href="{% url 'accounts:password_change' %}" class="btn btn-secondary">
+                {% trans "Change password" %}
+            </a>
+
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">
+                    {% trans "Log out" %}
+                </button>
+            </form>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,39 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create an account | stranchos's electronics</title>
-</head>
-<body>
-    <h1>Create an account</h1>
+{% extends 'base.html' %}
+{% load i18n %}
 
-    <form method="post">
-        {% csrf_token %}
+{% block title %}{% trans "Create an account" %} | strancho's electronics{% endblock %}
 
-        {{ form.non_field_errors }}
+{% block content %}
+<section class="container auth-container">
 
-        {% for field in form %}
-            <div>
-                {{ field.label_tag }}
-                {{ field }}
+    <div class="auth-card">
+        <h1>{% trans "Create an account" %}</h1>
 
-                {% if field.help_text %}
-                    <small>{{ field.help_text }}</small>
-                {% endif %}
+        <p class="auth-description">
+            {% trans "Join strancho's electronics and explore our products." %}
+        </p>
 
-                {% for error in field.errors %}
-                    <p>{{ error }}</p>
-                {% endfor %}
-            </div>
-        {% endfor %}
+        <form method="post">
+            {% csrf_token %}
 
-        <button type="submit">Create account</button>
-    </form>
+            {{ form.non_field_errors }}
 
-    <p>
-        Already have an account?
-        <a href="{% url 'accounts:login' %}">Log in</a>
-    </p>
-</body>
-</html>
+            {% for field in form %}
+                <div class="form-field">
+                    {{ field.label_tag }}
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="form-help">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="form-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary auth-submit">
+                {% trans "Create account" %}
+            </button>
+        </form>
+
+        <div class="auth-links">
+            <p>
+                {% trans "Already have an account?" %}
+                <a href="{% url 'accounts:login' %}">
+                    {% trans "Log in" %}
+                </a>
+            </p>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

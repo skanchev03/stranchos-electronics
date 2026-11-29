@@ -1,35 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log in | stranchos's electronics</title>
-</head>
-<body>
-    <h1>Log in</h1>
+{% extends 'base.html' %}
+{% load i18n %}
 
-    <form method="post">
-        {% csrf_token %}
+{% block title %}{% trans "Log in" %} | strancho's electronics{% endblock %}
 
-        {{ form.as_p }}
+{% block content %}
+<section class="container auth-container">
 
-        {% if next %}
-            <input type="hidden" name="next" value="{{ next }}">
-        {% endif %}
+    <div class="auth-card">
+        <h1>{% trans "Log in" %}</h1>
+        <p class="auth-description">
+            {% trans "Welcome back! Please enter your credentials." %}
+        </p>
 
-        <button type="submit">Log in</button>
-    </form>
+        <form method="post">
+            {% csrf_token %}
 
-    <p>
-        Don't have an account?
-        <a href="{% url 'accounts:register' %}">Register</a>
-    </p>
+            {{ form.as_p }}
 
-    <p>
-        <a href="{% url 'accounts:password_reset' %}">
-            Forgot your password?
-        </a>
-    </p>
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
 
-</body>
-</html>
+            <button type="submit" class="btn btn-primary auth-submit">
+                {% trans "Log in" %}
+            </button>
+        </form>
+
+        <div class="auth-links">
+            <p>
+                {% trans "Don't have an account?" %}
+                <a href="{% url 'accounts:register' %}">
+                    {% trans "Register" %}
+                </a>
+            </p>
+
+            <p>
+                <a href="{% url 'accounts:password_reset' %}">
+                    {% trans "Forgot your password?" %}
+                </a>
+            </p>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

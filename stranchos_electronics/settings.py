@@ -36,6 +36,8 @@ ALLOWED_HOSTS = []
 
 PROJECT_APPS = [
     'accounts.apps.AccountsConfig',
+    'catalog.apps.CatalogConfig',
+    'inventory.apps.InventoryConfig',
 ]
 
 INSTALLED_APPS = [
@@ -129,6 +131,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
 
 
 # Email

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Shop by category" %} | strancho's electronics{% endblock %}
+
+{% block content %}
+<section class="container">
+    <div class="page-heading">
+        <h1>{% trans "Shop by category" %}</h1>
+        <p>{% trans "Explore our range of technology and gaming products." %}</p>
+    </div>
+
+    <div class="category-grid">
+        {% for category in categories %}
+            {% with translation=category.current_translations.0 %}
+                {% if translation %}
+                    <a
+                        href="{% url 'catalog:product_list' slug=translation.slug %}"
+                        class="category-card"
+                    >
+                        <h2>{{ translation.name }}</h2>
+
+                        {% if translation.description %}
+                            <p>{{ translation.description }}</p>
+                        {% endif %}
+                    </a>
+                {% endif %}
+            {% endwith %}
+        {% empty %}
+            <p>{% trans "No categories are available yet." %}</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

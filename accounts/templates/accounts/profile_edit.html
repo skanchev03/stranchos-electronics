@@ -1,32 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit profile | stranchos's electronics</title>
-</head>
-<body>
-    <h1>Edit profile</h1>
+{% extends 'base.html' %}
+{% load i18n %}
 
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
+{% block title %}{% trans "Edit profile" %} | strancho's electronics{% endblock %}
 
-        {{ form.non_field_errors }}
+{% block content %}
+<section class="container auth-container">
 
-        {% for field in form %}
-            <div>
-                {{ field.label_tag }}
-                {{ field }}
+    <div class="auth-card profile-edit-card">
+        <h1>{% trans "Edit profile" %}</h1>
 
-                {% for error in field.errors %}
-                    <p>{{ error }}</p>
-                {% endfor %}
-            </div>
-        {% endfor %}
+        <p class="auth-description">
+            {% trans "Update your personal information." %}
+        </p>
 
-        <button type="submit">Save changes</button>
-    </form>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
 
-    <a href="{% url 'accounts:profile' %}">Cancel</a>
-</body>
-</html>
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+                <div class="form-field">
+                    {{ field.label_tag }}
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="form-help">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="form-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary auth-submit">
+                {% trans "Save changes" %}
+            </button>
+        </form>
+
+        <div class="auth-links">
+            <a href="{% url 'accounts:profile' %}">
+                {% trans "Cancel" %}
+            </a>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
