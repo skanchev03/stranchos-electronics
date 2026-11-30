@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Product comparison" %} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container comparison-page">
+
+    <div class="page-heading">
+        <h1>{% trans "Product comparison" %}</h1>
+        <p>{% trans "Compare the technical specifications of two products." %}</p>
+    </div>
+
+    {% if products %}
+        <form method="post" action="{% url 'catalog:compare_clear' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger clear-comparison">
+                {% trans "Clear comparison" %}
+            </button>
+        </form>
+        <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+
+                <thead>
+                    <tr>
+                        <th>{% trans "Specification" %}</th>
+
+                        {% for product in products %}
+                            <th>
+                                {% with translation=product.current_translations.0 %}
+                                    {% if translation %}
+                                        <a href="{% url 'catalog:product_detail' slug=translation.slug %}">
+                                            {{ translation.name }}
+                                        </a>
+                                    {% endif %}
+                                {% endwith %}
+
+                                <form
+                                    method="post"
+                                    action="{% url 'catalog:compare_remove' pk=product.pk %}"
+                                >
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="comparison-remove">
+                                        {% trans "Remove" %}
+                                    </button>
+                                </form>
+
+                                <p class="comparison-price">
+                                    {% if product.sale_price %}
+                                        <span class="original-price">
+                                            {{ product.price }} €
+                                        </span>
+                                        <strong>{{ product.sale_price }} €</strong>
+                                    {% else %}
+                                        <strong>{{ product.price }} €</strong>
+                                    {% endif %}
+                                </p>
+                            </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <th>{% trans "Brand" %}</th>
+
+                        {% for product in products %}
+                            <td>
+                                {% with brand=product.brand.current_translations.0 %}
+                                    {% if brand %}
+                                        {{ brand.name }}
+                                    {% endif %}
+                                {% endwith %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+
+                    <tr>
+                        <th>{% trans "SKU" %}</th>
+
+                        {% for product in products %}
+                            <td>{{ product.sku }}</td>
+                        {% endfor %}
+                    </tr>
+
+                    <tr>
+                        <th>{% trans "Available stock" %}</th>
+
+                        {% for product in products %}
+                            <td>
+                                {% if product.stock %}
+                                    {{ product.stock.available_quantity }}
+                                {% else %}
+                                    {% trans "Unavailable" %}
+                                {% endif %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+
+                    {% for row in comparison_rows %}
+                        <tr>
+                            <th>{{ row.name }}</th>
+
+                            {% for value in row.values %}
+                                <td>
+                                    {% if value != None %}
+                                        {{ value }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% if products|length == 1 %}
+            <p class="comparison-notice">
+                {% trans "Select one more product to compare." %}
+            </p>
+        {% endif %}
+
+    {% else %}
+        <div class="comparison-empty">
+            <h2>{% trans "No products selected" %}</h2>
+            <p>{% trans "Choose products from the catalog to compare them." %}</p>
+            <a href="{% url 'catalog:category_list' %}" class="btn btn-primary">
+                {% trans "Browse categories" %}
+            </a>
+        </div>
+    {% endif %}
+
+</section>
+{% endblock %}

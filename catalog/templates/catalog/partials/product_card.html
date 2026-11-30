@@ -1,0 +1,83 @@
+{% load i18n %}
+
+{% with translation=product.current_translations.0 %}
+    <article class="product-card">
+
+        {% if product.sale_price %}
+            <span class="product-badge">
+                {% trans "Sale" %}
+            </span>
+        {% endif %}
+
+        <a href="{% url 'catalog:product_detail' slug=translation.slug %}">
+            {% with primary_image=product.images.all.0 %}
+                {% if primary_image %}
+                    <img
+                        src="{{ primary_image.image.url }}"
+                        alt="{{ primary_image.alt_text|default:translation.name }}"
+                        class="product-image"
+                    >
+                {% else %}
+                    <div class="product-image-placeholder">
+                        {% trans "No image available" %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+        </a>
+
+        <div class="product-card-content">
+
+            <h2>
+                <a href="{% url 'catalog:product_detail' slug=translation.slug %}">
+                    {{ translation.name }}
+                </a>
+            </h2>
+
+            {% with brand_translation=product.brand.current_translations.0 %}
+                {% if brand_translation %}
+                    <p class="product-brand">
+                        {{ brand_translation.name }}
+                    </p>
+                {% endif %}
+            {% endwith %}
+
+            {% if product.sale_price %}
+                <p class="product-price">
+                    <span class="original-price">
+                        {{ product.price }} €
+                    </span>
+                    <strong>{{ product.sale_price }} €</strong>
+                </p>
+            {% else %}
+                <p class="product-price">
+                    <strong>{{ product.price }} €</strong>
+                </p>
+            {% endif %}
+
+            {% if product.stock %}
+                {% if product.stock.available_quantity > 0 %}
+                    <p class="stock-available">
+                        {% trans "In stock" %}
+                    </p>
+                {% else %}
+                    <p class="stock-unavailable">
+                        {% trans "Out of stock" %}
+                    </p>
+                {% endif %}
+            {% endif %}
+
+            <form
+                method="post"
+                action="{% url 'catalog:compare_add' pk=product.pk %}"
+                class="compare-form"
+            >
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-secondary compare-button">
+                    {% trans "Compare" %}
+                </button>
+            </form>
+
+        </div>
+    </article>
+{% endwith %}

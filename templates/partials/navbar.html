@@ -24,7 +24,21 @@
             <div class="nav-links">
                 <a href="/" class="nav-link">{% trans "Home" %}</a>
                 <a href="#" class="nav-link">{% trans "Products" %}</a>
-                <a href="#" class="nav-link">{% trans "Categories" %}</a>
+                <a href="{% url 'catalog:category_list' %}" class="nav-link">
+                    {% trans "Categories" %}
+                </a>
+
+                <a href="{% url 'catalog:compare' %}" class="nav-link comparison-nav-link">
+                    {% trans "Compare" %}
+
+                    {% with comparison_count=request.session.comparison_products|length %}
+                        {% if comparison_count %}
+                            <span class="comparison-count">
+                                {{ comparison_count }}
+                            </span>
+                        {% endif %}
+                    {% endwith %}
+                </a>
             </div>
 
             <div class="nav-actions">
@@ -43,6 +57,7 @@
                     <a href="{% url 'accounts:login' %}" class="nav-link">
                         {% trans "Login" %}
                     </a>
+
                     <a href="{% url 'accounts:register' %}" class="btn btn-primary">
                         {% trans "Register" %}
                     </a>

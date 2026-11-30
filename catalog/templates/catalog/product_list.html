@@ -20,46 +20,186 @@
         </div>
     {% endif %}
 
-    <div class="product-grid">
-        {% for product in products %}
-            {% with translation=product.current_translations.0 %}
-                <article class="product-card">
+    <form method="get" class="product-filter-form">
 
-                    {% with primary_image=product.images.all.0 %}
-                        {% if primary_image %}
-                            <img
-                                src="{{ primary_image.image.url }}"
-                                alt="{{ primary_image.alt_text|default:translation.name }}"
-                                class="product-image"
+        <div class="filter-field">
+            <label for="search">{% trans "Search products" %}</label>
+            <input
+                type="search"
+                id="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="{% trans 'Name, SKU or brand...' %}"
+            >
+        </div>
+
+        <div class="filter-field">
+            <label for="brand">{% trans "Brand" %}</label>
+            <select name="brand" id="brand">
+                <option value="">{% trans "All brands" %}</option>
+
+                {% for brand in brands %}
+                    {% with translation=brand.current_translations.0 %}
+                        {% if translation %}
+                            <option
+                                value="{{ brand.pk }}"
+                                {% if selected_brand == brand.pk|stringformat:"s" %}selected{% endif %}
                             >
-                        {% else %}
-                            <div class="product-image-placeholder">
-                                {% trans "No image available" %}
-                            </div>
+                                {{ translation.name }}
+                            </option>
                         {% endif %}
                     {% endwith %}
+                {% endfor %}
+            </select>
+        </div>
 
-                    <div class="product-card-content">
-                        {% if translation %}
-                            <h2>{{ translation.name }}</h2>
-                        {% endif %}
+        <div class="filter-price-group">
+            <div class="filter-field">
+                <label for="min_price">{% trans "Minimum price (€)" %}</label>
+                <input
+                    type="number"
+                    id="min_price"
+                    name="min_price"
+                    min="0"
+                    step="0.01"
+                    value="{{ min_price }}"
+                >
+            </div>
 
-                        <p class="product-brand">{{ product.brand }}</p>
+            <div class="filter-field">
+                <label for="max_price">{% trans "Maximum price (€)" %}</label>
+                <input
+                    type="number"
+                    id="max_price"
+                    name="max_price"
+                    min="0"
+                    step="0.01"
+                    value="{{ max_price }}"
+                >
+            </div>
+        </div>
 
-                        {% if product.sale_price %}
-                            <p class="product-price">
-                                <span class="original-price">{{ product.price }} €</span>
-                                <strong>{{ product.sale_price }} €</strong>
-                            </p>
-                        {% else %}
-                            <p class="product-price">
-                                <strong>{{ product.price }} €</strong>
-                            </p>
-                        {% endif %}
+        <div class="filter-field">
+            <label for="sort">{% trans "Sort by" %}</label>
+            <select name="sort" id="sort">
+                <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>
+                    {% trans "Newest" %}
+                </option>
+
+                <option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>
+                    {% trans "Price: Low to High" %}
+                </option>
+
+                <option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>
+                    {% trans "Price: High to Low" %}
+                </option>
+
+                <option value="name" {% if selected_sort == 'name' %}selected{% endif %}>
+                    {% trans "Name" %}
+                </option>
+            </select>
+        </div>
+
+        {% for specification in specification_filters %}
+            <div class="filter-field">
+                <label for="spec_{{ specification.id }}">
+                    {{ specification.name }}
+                    {% if specification.unit %}({{ specification.unit }}){% endif %}
+                </label>
+
+                {% if specification.data_type == 'text' %}
+                    <select
+                        name="spec_{{ specification.id }}"
+                        id="spec_{{ specification.id }}"
+                    >
+                        <option value="">{% trans "All" %}</option>
+
+                        {% for option in specification.options %}
+                            <option
+                                value="{{ option }}"
+                                {% if specification.selected_value == option %}selected{% endif %}
+                            >
+                                {{ option }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                {% elif specification.data_type == 'number' %}
+                    <div class="filter-price-group">
+                        <input
+                            type="number"
+                            step="any"
+                            name="spec_{{ specification.id }}_min"
+                            placeholder="{% trans 'Minimum' %}"
+                            value="{{ specification.selected_min }}"
+                        >
+
+                        <input
+                            type="number"
+                            step="any"
+                            name="spec_{{ specification.id }}_max"
+                            placeholder="{% trans 'Maximum' %}"
+                            value="{{ specification.selected_max }}"
+                        >
                     </div>
 
-                </article>
-            {% endwith %}
+                {% elif specification.data_type == 'boolean' %}
+                    <select
+                        name="spec_{{ specification.id }}"
+                        id="spec_{{ specification.id }}"
+                    >
+                        <option value="">{% trans "All" %}</option>
+                        <option
+                            value="true"
+                            {% if specification.selected_value == 'true' %}selected{% endif %}
+                        >
+                            {% trans "Yes" %}
+                        </option>
+                        <option
+                            value="false"
+                            {% if specification.selected_value == 'false' %}selected{% endif %}
+                        >
+                            {% trans "No" %}
+                        </option>
+                    </select>
+
+                {% elif specification.data_type == 'date' %}
+                    <div class="filter-price-group">
+                        <input
+                            type="date"
+                            name="spec_{{ specification.id }}_from"
+                            value="{{ specification.selected_from }}"
+                        >
+
+                        <input
+                            type="date"
+                            name="spec_{{ specification.id }}_to"
+                            value="{{ specification.selected_to }}"
+                        >
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">
+                {% trans "Apply filters" %}
+            </button>
+
+            <a
+                href="{% url 'catalog:product_list' slug=category.current_translations.0.slug %}"
+                class="btn btn-secondary"
+            >
+                {% trans "Reset" %}
+            </a>
+        </div>
+
+    </form>
+
+    <div class="product-grid">
+        {% for product in products %}
+            {% include 'catalog/partials/product_card.html' with product=product %}
         {% empty %}
             <p>{% trans "No products found in this category." %}</p>
         {% endfor %}
@@ -67,8 +207,9 @@
 
     {% if is_paginated %}
         <nav class="pagination">
+
             {% if page_obj.has_previous %}
-                <a href="?page={{ page_obj.previous_page_number }}">
+                <a href="?{% if request.GET.urlencode %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">
                     {% trans "Previous" %}
                 </a>
             {% endif %}
@@ -80,10 +221,11 @@
             </span>
 
             {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}">
+                <a href="?{% if request.GET.urlencode %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">
                     {% trans "Next" %}
                 </a>
             {% endif %}
+
         </nav>
     {% endif %}
 

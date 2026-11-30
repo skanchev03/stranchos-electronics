@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% if product_translation %}
+        {{ product_translation.name }}
+    {% else %}
+        {% trans "Product details" %}
+    {% endif %}
+    | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container product-detail">
+
+    <a href="{% url 'catalog:category_list' %}" class="back-link">
+        &larr; {% trans "Back" %}
+    </a>
+
+    {% if product_translation %}
+        <div class="product-detail-layout">
+
+            <div class="product-detail-gallery">
+                {% for image in product.images.all %}
+                    <img
+                        src="{{ image.image.url }}"
+                        alt="{{ image.alt_text|default:product_translation.name }}"
+                        class="product-detail-image"
+                    >
+                {% empty %}
+                    <div class="product-image-placeholder">
+                        {% trans "No image available" %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="product-detail-info">
+
+                {% with brand_translation=product.brand.current_translations.0 %}
+                    {% if brand_translation %}
+                        <p class="product-brand">
+                            {{ brand_translation.name }}
+                        </p>
+                    {% endif %}
+                {% endwith %}
+
+                <h1>{{ product_translation.name }}</h1>
+
+                <p class="product-sku">
+                    {% trans "SKU" %}: {{ product.sku }}
+                </p>
+
+                <div class="product-detail-price">
+                    {% if product.sale_price %}
+                        <span class="original-price">
+                            {{ product.price }} €
+                        </span>
+                        <strong>{{ product.sale_price }} €</strong>
+                    {% else %}
+                        <strong>{{ product.price }} €</strong>
+                    {% endif %}
+                </div>
+
+                {% if product.stock %}
+                    {% if product.stock.available_quantity > 0 %}
+                        <p class="stock-available">
+                            {% trans "In stock" %}
+                            ({{ product.stock.available_quantity }})
+                        </p>
+                    {% else %}
+                        <p class="stock-unavailable">
+                            {% trans "Out of stock" %}
+                        </p>
+                    {% endif %}
+                {% else %}
+                    <p class="stock-unavailable">
+                        {% trans "Stock information unavailable" %}
+                    </p>
+                {% endif %}
+
+                <div class="product-description">
+                    <h2>{% trans "Description" %}</h2>
+                    {{ product_translation.description|linebreaks }}
+                </div>
+
+            </div>
+        </div>
+
+        <section class="specifications-section">
+            <h2>{% trans "Technical specifications" %}</h2>
+
+            <div class="specifications-table">
+                {% for item in product.specification_values.all %}
+                    <div class="specification-row">
+                        <span class="specification-name">
+                            {{ item.specification.current_translations.0.name }}
+                        </span>
+
+                        <span class="specification-value">
+                            {% if item.specification.data_type == 'text' %}
+                                {{ item.value_text }}
+                            {% elif item.specification.data_type == 'number' %}
+                                {{ item.value_number }}
+                                {{ item.specification.unit }}
+                            {% elif item.specification.data_type == 'boolean' %}
+                                {% if item.value_boolean %}
+                                    {% trans "Yes" %}
+                                {% else %}
+                                    {% trans "No" %}
+                                {% endif %}
+                            {% elif item.specification.data_type == 'date' %}
+                                {{ item.value_date|date:"SHORT_DATE_FORMAT" }}
+                            {% endif %}
+                        </span>
+                    </div>
+                {% empty %}
+                    <p>{% trans "No specifications available." %}</p>
+                {% endfor %}
+            </div>
+        </section>
+
+    {% else %}
+        <p>{% trans "Product information is unavailable in this language." %}</p>
+    {% endif %}
+
+</section>
+{% endblock %}
