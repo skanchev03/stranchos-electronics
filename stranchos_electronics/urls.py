@@ -25,6 +25,8 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('', TemplateView.as_view(template_name='home.html'), name='home'),
     path('catalog/', include('catalog.urls')),
+    path('wishlist/', include('wishlist.urls')),
+    path('reviews/', include('reviews.urls')),
 ]
 
 

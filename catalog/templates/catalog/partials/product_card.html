@@ -78,6 +78,18 @@
                 </button>
             </form>
 
+            {% if show_wishlist_remove %}
+                <form
+                    method="post"
+                    action="{% url 'wishlist:remove' product_id=product.pk %}"
+                >
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-secondary">
+                        {% trans "Remove from wishlist" %}
+                    </button>
+                </form>
+            {% endif %}
         </div>
     </article>
 {% endwith %}

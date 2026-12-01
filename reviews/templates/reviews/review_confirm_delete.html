@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Delete Review" %} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container">
+
+    <div class="page-heading">
+        <h1>{% trans "Delete Review" %}</h1>
+
+        <p>
+            {% trans "Are you sure you want to delete your review?" %}
+        </p>
+    </div>
+
+    <div class="product-card">
+        <div class="product-card-content">
+            <h2>{{ object.title }}</h2>
+
+            <p>{{ object.comment }}</p>
+
+            <p>
+                {% trans "Rating" %}: {{ object.rating }}/5
+            </p>
+        </div>
+    </div>
+
+    <form method="post" class="filter-actions">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-primary">
+            {% trans "Confirm Delete" %}
+        </button>
+
+        <a href="{% url 'catalog:product_detail' slug=product_translation.slug %}"
+           class="btn btn-secondary">
+            {% trans "Cancel" %}
+        </a>
+    </form>
+
+</section>
+{% endblock %}

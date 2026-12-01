@@ -78,6 +78,35 @@
                     </p>
                 {% endif %}
 
+                <div class="product-wishlist-action">
+
+                    {% if user.is_authenticated %}
+
+                        {% if in_wishlist %}
+                            <a href="{% url 'wishlist:detail' %}" class="btn btn-secondary">
+                                {% trans "View Wishlist" %}
+                            </a>
+                        {% else %}
+                            <form
+                                method="post"
+                                action="{% url 'wishlist:add' product_id=product.pk %}"
+                            >
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn btn-primary">
+                                    {% trans "Add to Wishlist" %}
+                                </button>
+                            </form>
+                        {% endif %}
+
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}" class="btn btn-secondary">
+                            {% trans "Log in to save this product" %}
+                        </a>
+                    {% endif %}
+
+                </div>
+
                 <div class="product-description">
                     <h2>{% trans "Description" %}</h2>
                     {{ product_translation.description|linebreaks }}
@@ -117,6 +146,79 @@
                     <p>{% trans "No specifications available." %}</p>
                 {% endfor %}
             </div>
+        </section>
+
+        <section class="reviews-section">
+
+            <h2>{% trans "Customer Reviews" %}</h2>
+
+            <div class="reviews-summary">
+                {% if review_count %}
+                    <strong>
+                        {{ average_rating|floatformat:1 }}/5
+                    </strong>
+
+                    <span>
+                        {{ review_count }}
+                        {% trans "reviews" %}
+                    </span>
+                {% else %}
+                    <p>{% trans "No reviews yet. Be the first to review this product!" %}</p>
+                {% endif %}
+            </div>
+
+            {% if user.is_authenticated %}
+                {% if user_review %}
+                    <div class="review-actions">
+                        <a href="{% url 'reviews:edit' pk=user_review.pk %}"
+                           class="btn btn-secondary">
+                            {% trans "Edit Your Review" %}
+                        </a>
+
+                        <a href="{% url 'reviews:delete' pk=user_review.pk %}"
+                           class="btn btn-secondary">
+                            {% trans "Delete Your Review" %}
+                        </a>
+                    </div>
+                {% else %}
+                    <a href="{% url 'reviews:add' product_id=product.pk %}"
+                       class="btn btn-primary">
+                        {% trans "Write a Review" %}
+                    </a>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="btn btn-secondary">
+                    {% trans "Log in to write a review" %}
+                </a>
+            {% endif %}
+
+            <div class="reviews-list">
+
+                {% for review in reviews %}
+                    <article class="review-card">
+
+                        <div class="review-card-header">
+                            <h3>{{ review.title }}</h3>
+
+                            <span class="review-rating">
+                                {{ review.rating }}/5
+                            </span>
+                        </div>
+
+                        <p class="review-author">
+                            {{ review.user.username }}
+                            · {{ review.created_at|date:"SHORT_DATE_FORMAT" }}
+                        </p>
+
+                        <p>{{ review.comment|linebreaks }}</p>
+
+                    </article>
+                {% empty %}
+                    <p>{% trans "There are no customer reviews to display." %}</p>
+                {% endfor %}
+
+            </div>
+
         </section>
 
     {% else %}

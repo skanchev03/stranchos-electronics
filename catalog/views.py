@@ -1,12 +1,14 @@
 from decimal import Decimal, InvalidOperation
 from django.contrib import messages
-from django.db.models import DecimalField, Prefetch, Q
+from django.db.models import Avg, DecimalField, Prefetch, Q
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404, redirect
 from django.utils.dateparse import parse_date
 from django.utils.translation import get_language
 from django.views import View
 from django.views.generic import DetailView, ListView, TemplateView
+from reviews.models import Review
+from wishlist.models import WishlistItem
 
 from .models import (
     Brand,
@@ -477,6 +479,31 @@ class ProductDetailView(DetailView):
         )
 
         context['stock'] = getattr(self.object, 'stock', None)
+
+        context['in_wishlist'] = False
+
+        if self.request.user.is_authenticated:
+            context['in_wishlist'] = WishlistItem.objects.filter(
+                wishlist__user=self.request.user,
+                product=self.object,
+            ).exists()
+
+        reviews = self.object.reviews.select_related(
+            'user',
+        ).all()
+
+        context['reviews'] = reviews
+        context['review_count'] = reviews.count()
+        context['average_rating'] = reviews.aggregate(
+            average=Avg('rating'),
+        )['average']
+
+        context['user_review'] = None
+
+        if self.request.user.is_authenticated:
+            context['user_review'] = reviews.filter(
+                user=self.request.user,
+            ).first()
 
         return context
 

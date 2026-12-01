@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "My Wishlist" %} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container">
+
+    <div class="page-heading">
+        <h1>{% trans "My Wishlist" %}</h1>
+        <p>{% trans "Your saved products in one place." %}</p>
+    </div>
+
+    <div class="product-grid">
+        {% for item in items %}
+            {% include 'catalog/partials/product_card.html' with product=item.product show_wishlist_remove=True %}
+        {% empty %}
+            <p>{% trans "Your wishlist is empty." %}</p>
+            <a href="{% url 'catalog:product_list' slug='gaming-pcs' %}" class="btn btn-primary">
+                {% trans "Browse products" %}
+            </a>
+        {% endfor %}
+    </div>
+
+</section>
+{% endblock %}

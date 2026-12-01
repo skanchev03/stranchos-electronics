@@ -38,6 +38,8 @@ PROJECT_APPS = [
     'accounts.apps.AccountsConfig',
     'catalog.apps.CatalogConfig',
     'inventory.apps.InventoryConfig',
+    'wishlist.apps.WishlistConfig',
+    'reviews.apps.ReviewsConfig',
 ]
 
 INSTALLED_APPS = [
