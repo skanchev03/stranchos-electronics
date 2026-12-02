@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Checkout" %} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container checkout-page">
+
+    <div class="page-heading">
+        <h1>{% trans "Checkout" %}</h1>
+        <p>{% trans "Review your order and enter your delivery details." %}</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <div class="checkout-form-container">
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="checkout-section">
+                    <h2>{% trans "Contact Information" %}</h2>
+
+                    <div class="form-group">
+                        {{ form.email.label_tag }}
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>{% trans "Delivery Address" %}</h2>
+
+                    <div class="form-group">
+                        {{ form.saved_address.label_tag }}
+                        {{ form.saved_address }}
+                        {{ form.saved_address.errors }}
+                    </div>
+
+                    <div id="new-address-fields">
+                        <h3>{% trans "New Delivery Address" %}</h3>
+
+                        {% for field in form %}
+                            {% if field.name != 'email' and field.name != 'saved_address' and field.name != 'delivery_instructions' %}
+                                <div class="form-group">
+                                    {{ field.label_tag }}
+                                    {{ field }}
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>{% trans "Delivery Instructions" %}</h2>
+
+                    <div class="form-group">
+                        {{ form.delivery_instructions.label_tag }}
+                        {{ form.delivery_instructions }}
+                        {{ form.delivery_instructions.errors }}
+                    </div>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary">
+                    {% trans "Continue" %}
+                </button>
+
+                <a href="{% url 'cart:detail' %}" class="cart-continue-shopping">
+                    {% trans "Back to Cart" %}
+                </a>
+
+            </form>
+
+        </div>
+
+        <aside class="cart-summary checkout-summary">
+
+            <h2>{% trans "Order Summary" %}</h2>
+
+            {% for item in cart_items %}
+                <div class="checkout-summary-item">
+                    <span>
+                        {% with translation=item.product.current_translations.0 %}
+                            {% if translation %}
+                                {{ translation.name }}
+                            {% else %}
+                                {{ item.product.sku }}
+                            {% endif %}
+                        {% endwith %}
+                        × {{ item.quantity }}
+                    </span>
+
+                    <strong>
+                        {{ item.total_price|floatformat:2 }} €
+                    </strong>
+                </div>
+            {% endfor %}
+
+            <div class="cart-summary-row">
+                <span>{% trans "Subtotal" %}</span>
+                <span>{{ cart_total|floatformat:2 }} €</span>
+            </div>
+
+            <div class="cart-summary-row">
+                <span>{% trans "Shipping" %}</span>
+                <span>{% trans "Calculated later" %}</span>
+            </div>
+
+            <div class="cart-summary-total">
+                <span>{% trans "Total" %}</span>
+                <strong>{{ cart_total|floatformat:2 }} €</strong>
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const savedAddress = document.getElementById('id_saved_address');
+        const newAddressFields = document.getElementById('new-address-fields');
+
+        function toggleAddressFields() {
+            newAddressFields.hidden = Boolean(savedAddress.value);
+        }
+
+        savedAddress.addEventListener('change', toggleAddressFields);
+        toggleAddressFields();
+    });
+</script>
+{% endblock %}

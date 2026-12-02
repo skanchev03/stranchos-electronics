@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "My Addresses" %} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container">
+
+    <div class="page-heading">
+        <h1>{% trans "My Saved Addresses" %}</h1>
+        <p>{% trans "Manage your delivery addresses." %}</p>
+    </div>
+
+    <div class="filter-actions">
+        <a href="{% url 'accounts:address_add' %}" class="btn btn-primary">
+            {% trans "Add New Address" %}
+        </a>
+    </div>
+
+    <div class="address-list">
+        {% for address in addresses %}
+            <article class="address-card">
+
+                <div class="address-card-header">
+                    <h2>{{ address.label }}</h2>
+
+                    {% if address.is_default %}
+                        <span class="stock-available">
+                            {% trans "Default Address" %}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <p><strong>{{ address.recipient_name }}</strong></p>
+                <p>{{ address.phone_number }}</p>
+                <p>{{ address.address_line_1 }}</p>
+
+                {% if address.address_line_2 %}
+                    <p>{{ address.address_line_2 }}</p>
+                {% endif %}
+
+                <p>
+                    {{ address.city }},
+                    {{ address.postal_code }},
+                    {{ address.country }}
+                </p>
+
+                <div class="filter-actions">
+                    <a href="{% url 'accounts:address_edit' pk=address.pk %}"
+                       class="btn btn-secondary">
+                        {% trans "Edit" %}
+                    </a>
+
+                    <a href="{% url 'accounts:address_delete' pk=address.pk %}"
+                       class="btn btn-secondary">
+                        {% trans "Delete" %}
+                    </a>
+                </div>
+
+            </article>
+        {% empty %}
+            <p>{% trans "You haven't saved any addresses yet." %}</p>
+        {% endfor %}
+    </div>
+
+</section>
+{% endblock %}

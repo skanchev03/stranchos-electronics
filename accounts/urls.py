@@ -2,7 +2,15 @@ from django.contrib.auth import views as auth_views
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path, reverse_lazy
 
-from .views import ProfileUpdateView, ProfileView, RegistrationView
+from .views import (
+    AddressCreateView,
+    AddressDeleteView,
+    AddressListView,
+    AddressUpdateView,
+    ProfileUpdateView,
+    ProfileView,
+    RegistrationView,
+)
 
 app_name = 'accounts'
 
@@ -77,5 +85,25 @@ urlpatterns = [
             template_name='accounts/password_reset_complete.html',
         ),
         name='password_reset_complete',
+    ),
+    path(
+        'addresses/',
+        AddressListView.as_view(),
+        name='address_list',
+    ),
+    path(
+        'addresses/add/',
+        AddressCreateView.as_view(),
+        name='address_add',
+    ),
+    path(
+        'addresses/<int:pk>/edit/',
+        AddressUpdateView.as_view(),
+        name='address_edit',
+    ),
+    path(
+        'addresses/<int:pk>/delete/',
+        AddressDeleteView.as_view(),
+        name='address_delete',
     ),
 ]

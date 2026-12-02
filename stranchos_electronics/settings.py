@@ -36,6 +36,7 @@ ALLOWED_HOSTS = []
 
 PROJECT_APPS = [
     'accounts.apps.AccountsConfig',
+    'cart.apps.CartConfig',
     'catalog.apps.CatalogConfig',
     'inventory.apps.InventoryConfig',
     'wishlist.apps.WishlistConfig',
@@ -73,6 +74,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'cart.context_processors.cart_item_count',
             ],
         },
     },

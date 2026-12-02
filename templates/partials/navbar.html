@@ -39,6 +39,18 @@
                         {% endif %}
                     {% endwith %}
                 </a>
+
+
+                <a href="{% url 'cart:detail' %}" class="nav-link cart-nav-link">
+                    {% trans "Cart" %}
+
+                    {% if cart_item_count %}
+                        <span class="cart-count">
+                            {{ cart_item_count }}
+                        </span>
+                    {% endif %}
+                </a>
+
             </div>
 
             <div class="nav-actions">

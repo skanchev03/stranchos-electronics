@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% if object %}
+        {% trans "Edit Address" %}
+    {% else %}
+        {% trans "Add Address" %}
+    {% endif %}
+    | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container">
+
+    <div class="page-heading">
+        <h1>
+            {% if object %}
+                {% trans "Edit Address" %}
+            {% else %}
+                {% trans "Add New Address" %}
+            {% endif %}
+        </h1>
+    </div>
+
+    <form method="post" class="product-filter-form">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="filter-field">
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="stock-unavailable">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p class="stock-unavailable">{{ error }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">
+                {% if object %}
+                    {% trans "Save Changes" %}
+                {% else %}
+                    {% trans "Save Address" %}
+                {% endif %}
+            </button>
+
+            <a href="{% url 'accounts:address_list' %}"
+               class="btn btn-secondary">
+                {% trans "Cancel" %}
+            </a>
+        </div>
+
+    </form>
+
+</section>
+{% endblock %}

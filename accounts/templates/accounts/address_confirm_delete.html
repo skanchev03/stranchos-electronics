@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Delete Address" %} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container">
+
+    <div class="page-heading">
+        <h1>{% trans "Delete Address" %}</h1>
+
+        <p>
+            {% trans "Are you sure you want to delete this address?" %}
+        </p>
+    </div>
+
+    <div class="address-card">
+        <h2>{{ object.label }}</h2>
+        <p>{{ object.recipient_name }}</p>
+        <p>{{ object.address_line_1 }}</p>
+        <p>{{ object.city }}, {{ object.postal_code }}</p>
+        <p>{{ object.country }}</p>
+    </div>
+
+    <form method="post" class="filter-actions">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-primary">
+            {% trans "Confirm Delete" %}
+        </button>
+
+        <a href="{% url 'accounts:address_list' %}"
+           class="btn btn-secondary">
+            {% trans "Cancel" %}
+        </a>
+    </form>
+
+</section>
+{% endblock %}

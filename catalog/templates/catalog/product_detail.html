@@ -78,6 +78,37 @@
                     </p>
                 {% endif %}
 
+                {% if product.stock and product.stock.available_quantity > 0 %}
+                    <div class="product-cart-action">
+                        <form
+                            method="post"
+                            action="{% url 'cart:add' product_id=product.pk %}"
+                        >
+                            {% csrf_token %}
+
+                            <div class="filter-field">
+                                <label for="quantity">
+                                    {% trans "Quantity" %}
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="quantity"
+                                    name="quantity"
+                                    value="1"
+                                    min="1"
+                                    max="{{ product.stock.available_quantity }}"
+                                    required
+                                >
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                {% trans "Add to Cart" %}
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+
                 <div class="product-wishlist-action">
 
                     {% if user.is_authenticated %}

@@ -1,12 +1,94 @@
 from django.contrib.auth import login
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView, LogoutView
-from django.shortcuts import redirect
+from django.db import transaction
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, DetailView, UpdateView
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
-from .forms import ProfileUpdateForm, RegistrationForm
-from .models import Profile
+from .forms import AddressForm, ProfileUpdateForm, RegistrationForm
+from .models import Address, Profile
+
+
+class AddressOwnerMixin(LoginRequiredMixin):
+    model = Address
+
+    def get_queryset(self):
+        return Address.objects.filter(
+            user=self.request.user,
+        )
+
+
+class AddressListView(LoginRequiredMixin, ListView):
+    model = Address
+    template_name = 'accounts/address_list.html'
+    context_object_name = 'addresses'
+
+    def get_queryset(self):
+        return Address.objects.filter(
+            user=self.request.user,
+        )
+
+
+class AddressCreateView(LoginRequiredMixin, CreateView):
+    model = Address
+    form_class = AddressForm
+    template_name = 'accounts/address_form.html'
+    success_url = reverse_lazy('accounts:address_list')
+
+    def form_valid(self, form):
+        with transaction.atomic():
+            if form.cleaned_data['is_default']:
+                Address.objects.filter(
+                    user=self.request.user,
+                    is_default=True,
+                ).update(is_default=False)
+
+            form.instance.user = self.request.user
+
+            messages.success(
+                self.request,
+                'Address added successfully.',
+            )
+
+            return super().form_valid(form)
+
+
+class AddressUpdateView(AddressOwnerMixin, UpdateView):
+    form_class = AddressForm
+    template_name = 'accounts/address_form.html'
+    success_url = reverse_lazy('accounts:address_list')
+
+    def form_valid(self, form):
+        with transaction.atomic():
+            if form.cleaned_data['is_default']:
+                Address.objects.filter(
+                    user=self.request.user,
+                    is_default=True,
+                ).exclude(
+                    pk=self.object.pk,
+                ).update(is_default=False)
+
+            messages.success(
+                self.request,
+                'Address updated successfully.',
+            )
+
+            return super().form_valid(form)
+
+
+class AddressDeleteView(AddressOwnerMixin, DeleteView):
+    template_name = 'accounts/address_confirm_delete.html'
+    success_url = reverse_lazy('accounts:address_list')
+
+    def form_valid(self, form):
+        messages.success(
+            self.request,
+            'Address deleted successfully.',
+        )
+
+        return super().form_valid(form)
 
 
 class RegistrationView(CreateView):

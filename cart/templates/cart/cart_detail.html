@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Shopping Cart" %} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container cart-page">
+
+    <div class="page-heading">
+        <h1>{% trans "Shopping Cart" %}</h1>
+        <p>
+            {{ cart|length }}
+            {% trans "items in your cart" %}
+        </p>
+    </div>
+
+    {% if cart %}
+
+        <div class="cart-layout">
+
+            <div class="cart-items">
+
+                {% for item in cart %}
+                    <article class="cart-item">
+
+                        <div class="cart-item-image">
+                            {% with images=item.product.images.all %}
+                                {% if images %}
+                                    <img
+                                        src="{{ images.0.image.url }}"
+                                        alt="{{ images.0.alt_text|default:item.product.sku }}"
+                                    >
+                                {% else %}
+                                    <div class="product-image-placeholder">
+                                        {% trans "No image" %}
+                                    </div>
+                                {% endif %}
+                            {% endwith %}
+                        </div>
+
+                        <div class="cart-item-info">
+
+                            {% with translation=item.product.current_translations.0 %}
+                                <h2>
+                                    {% if translation %}
+                                        {{ translation.name }}
+                                    {% else %}
+                                        {{ item.product.sku }}
+                                    {% endif %}
+                                </h2>
+                            {% endwith %}
+
+                            <p class="product-brand">
+                                {{ item.product.brand }}
+                            </p>
+
+                            <p class="cart-item-sku">
+                                {% trans "SKU" %}: {{ item.product.sku }}
+                            </p>
+
+                            {% if item.is_available %}
+                                <span class="stock-available">
+                                    {% trans "In stock" %}
+                                    ({{ item.available_quantity }})
+                                </span>
+                            {% else %}
+                                <span class="stock-unavailable">
+                                    {% if item.available_quantity == 0 %}
+                                        {% trans "Out of stock" %}
+                                    {% else %}
+                                        {% trans "Only" %}
+                                        {{ item.available_quantity }}
+                                        {% trans "units currently available" %}
+                                    {% endif %}
+                                </span>
+
+                                <p class="stock-unavailable">
+                                    {% trans "Please update your quantity before checkout." %}
+                                </p>
+                            {% endif %}
+
+                            <div class="cart-item-actions">
+
+                                <form
+                                    method="post"
+                                    action="{% url 'cart:update' item.product.pk %}"
+                                    class="cart-quantity-form"
+                                >
+                                    {% csrf_token %}
+
+                                    <label for="quantity-{{ item.product.pk }}">
+                                        {% trans "Quantity" %}
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="quantity-{{ item.product.pk }}"
+                                        name="quantity"
+                                        value="{{ item.quantity }}"
+                                        min="1"
+                                        max="{{ item.available_quantity }}"
+                                        required
+                                    >
+
+                                    <button type="submit" class="btn btn-secondary">
+                                        {% trans "Update" %}
+                                    </button>
+                                </form>
+
+                                <form
+                                    method="post"
+                                    action="{% url 'cart:remove' item.product.pk %}"
+                                >
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="cart-remove-button">
+                                        {% trans "Remove" %}
+                                    </button>
+                                </form>
+
+                            </div>
+                        </div>
+
+                        <div class="cart-item-pricing">
+
+                            {% if item.product.sale_price %}
+                                <span class="original-price">
+                                    {{ item.product.price }} €
+                                </span>
+                            {% endif %}
+
+                            <strong>{{ item.price|floatformat:2 }} €</strong>
+
+                            <span class="cart-item-subtotal">
+                                {% trans "Subtotal" %}:
+                                {{ item.total_price|floatformat:2 }} €
+                            </span>
+
+                        </div>
+
+                    </article>
+                {% endfor %}
+
+            </div>
+
+            <aside class="cart-summary">
+
+                <h2>{% trans "Order Summary" %}</h2>
+
+                <div class="cart-summary-row">
+                    <span>{% trans "Items" %}</span>
+                    <span>{{ cart|length }}</span>
+                </div>
+
+                <div class="cart-summary-row">
+                    <span>{% trans "Subtotal" %}</span>
+                    <span>{{ cart.get_total_price|floatformat:2 }} €</span>
+                </div>
+
+                <div class="cart-summary-row">
+                    <span>{% trans "Shipping" %}</span>
+                    <span>{% trans "Calculated at checkout" %}</span>
+                </div>
+
+                <div class="cart-summary-total">
+                    <span>{% trans "Total" %}</span>
+                    <strong>{{ cart.get_total_price|floatformat:2 }} €</strong>
+                </div>
+
+                {% if cart.has_stock_issues %}
+                    <p class="stock-unavailable">
+                        {% trans "Please resolve the stock issues before checkout." %}
+                    </p>
+                {% endif %}
+
+                {% if not cart.has_stock_issues %}
+                    <a
+                        href="{% url 'cart:checkout' %}"
+                        class="btn btn-primary"
+                    >
+                        {% trans "Proceed to Checkout" %}
+                    </a>
+                {% else %}
+                    <button type="button" class="btn btn-primary" disabled>
+                        {% trans "Proceed to Checkout" %}
+                    </button>
+                {% endif %}
+
+                <a
+                    href="{% url 'catalog:category_list' %}"
+                    class="cart-continue-shopping"
+                >
+                    {% trans "Continue Shopping" %}
+                </a>
+
+            </aside>
+
+        </div>
+
+    {% else %}
+
+        <div class="cart-empty">
+            <h2>{% trans "Your shopping cart is empty." %}</h2>
+
+            <a href="{% url 'catalog:category_list' %}"
+               class="btn btn-primary">
+                {% trans "Continue Shopping" %}
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+{% endblock %}

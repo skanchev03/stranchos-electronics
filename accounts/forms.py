@@ -3,7 +3,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import Group
 from django.db import transaction
 
-from .models import Profile, User
+from .models import Address, Profile, User
 
 
 class RegistrationForm(UserCreationForm):
@@ -98,3 +98,53 @@ class ProfileUpdateForm(forms.ModelForm):
             profile.user.save(update_fields=['first_name', 'last_name'])
 
         return profile
+
+
+class AddressForm(forms.ModelForm):
+
+    class Meta:
+        model = Address
+        fields = (
+            'label',
+            'recipient_name',
+            'phone_number',
+            'address_line_1',
+            'address_line_2',
+            'city',
+            'postal_code',
+            'country',
+            'is_default',
+        )
+
+        widgets = {
+            'label': forms.TextInput(attrs={
+                'placeholder': 'e.g. Home, Work',
+            }),
+            'recipient_name': forms.TextInput(attrs={
+                'placeholder': 'Full name of recipient',
+            }),
+            'phone_number': forms.TextInput(attrs={
+                'placeholder': 'Phone number',
+            }),
+            'address_line_1': forms.TextInput(attrs={
+                'placeholder': 'Street and building number',
+            }),
+            'address_line_2': forms.TextInput(attrs={
+                'placeholder': 'Apartment, entrance, floor (optional)',
+            }),
+            'city': forms.TextInput(attrs={
+                'placeholder': 'City',
+            }),
+            'postal_code': forms.TextInput(attrs={
+                'placeholder': 'Postal code',
+            }),
+            'country': forms.TextInput(attrs={
+                'placeholder': 'Country',
+            }),
+        }
+
+    def clean_label(self):
+        return self.cleaned_data['label'].strip()
+
+    def clean_postal_code(self):
+        return self.cleaned_data['postal_code'].strip()

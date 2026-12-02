@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 
-from accounts.models import Profile
+from accounts.models import Address, Profile
 
 
 User = get_user_model()
@@ -310,4 +310,191 @@ class PasswordManagementTests(TestCase):
 
         self.assertTrue(
             self.user.check_password('Reset-Strong-Password-2026!')
+        )
+
+
+class AddressTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username='addresscustomer',
+            email='address@example.com',
+            password='Strong-Password-2026!',
+        )
+
+        self.other_user = User.objects.create_user(
+            username='othercustomer',
+            email='other@example.com',
+            password='Strong-Password-2026!',
+        )
+
+        self.address_list_url = reverse('accounts:address_list')
+        self.address_add_url = reverse('accounts:address_add')
+
+        self.address_data = {
+            'label': 'Home',
+            'recipient_name': 'Test Customer',
+            'phone_number': '0888123456',
+            'address_line_1': 'Main Street 10',
+            'address_line_2': '',
+            'city': 'Sofia',
+            'postal_code': '1000',
+            'country': 'Bulgaria',
+        }
+
+    def create_address(self, user=None, **kwargs):
+        data = {
+            'user': user or self.user,
+            **self.address_data,
+            'is_default': False,
+        }
+        data.update(kwargs)
+        return Address.objects.create(**data)
+
+    def test_address_list_requires_authentication(self):
+        response = self.client.get(self.address_list_url)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse('accounts:login'), response.url)
+
+    def test_user_sees_only_their_own_addresses(self):
+        self.create_address()
+        self.create_address(
+            user=self.other_user,
+            label='Work',
+        )
+
+        self.client.force_login(self.user)
+
+        response = self.client.get(self.address_list_url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context['addresses']), 1)
+        self.assertEqual(
+            response.context['addresses'][0].label,
+            'Home',
+        )
+
+    def test_user_can_create_address(self):
+        self.client.force_login(self.user)
+
+        response = self.client.post(
+            self.address_add_url,
+            self.address_data,
+        )
+
+        self.assertRedirects(response, self.address_list_url)
+
+        address = Address.objects.get(user=self.user)
+
+        self.assertEqual(address.label, 'Home')
+        self.assertEqual(address.city, 'Sofia')
+
+    def test_new_default_address_replaces_previous_default(self):
+        first_address = self.create_address(is_default=True)
+
+        self.client.force_login(self.user)
+
+        data = self.address_data.copy()
+        data.update({
+            'label': 'Work',
+            'address_line_1': 'Office Street 20',
+            'is_default': 'on',
+        })
+
+        response = self.client.post(self.address_add_url, data)
+
+        self.assertRedirects(response, self.address_list_url)
+
+        first_address.refresh_from_db()
+
+        second_address = Address.objects.get(label='Work')
+
+        self.assertFalse(first_address.is_default)
+        self.assertTrue(second_address.is_default)
+
+    def test_user_can_update_their_address(self):
+        address = self.create_address()
+
+        self.client.force_login(self.user)
+
+        data = self.address_data.copy()
+        data['label'] = 'Updated Home'
+
+        response = self.client.post(
+            reverse(
+                'accounts:address_edit',
+                kwargs={'pk': address.pk},
+            ),
+            data,
+        )
+
+        self.assertRedirects(response, self.address_list_url)
+
+        address.refresh_from_db()
+
+        self.assertEqual(address.label, 'Updated Home')
+
+    def test_user_can_delete_their_address(self):
+        address = self.create_address()
+
+        self.client.force_login(self.user)
+
+        response = self.client.post(
+            reverse(
+                'accounts:address_delete',
+                kwargs={'pk': address.pk},
+            ),
+        )
+
+        self.assertRedirects(response, self.address_list_url)
+        self.assertFalse(
+            Address.objects.filter(pk=address.pk).exists()
+        )
+
+    def test_user_cannot_edit_another_users_address(self):
+        address = self.create_address(user=self.other_user)
+
+        self.client.force_login(self.user)
+
+        response = self.client.get(
+            reverse(
+                'accounts:address_edit',
+                kwargs={'pk': address.pk},
+            ),
+        )
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_user_cannot_delete_another_users_address(self):
+        address = self.create_address(user=self.other_user)
+
+        self.client.force_login(self.user)
+
+        response = self.client.post(
+            reverse(
+                'accounts:address_delete',
+                kwargs={'pk': address.pk},
+            ),
+        )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertTrue(
+            Address.objects.filter(pk=address.pk).exists()
+        )
+
+    def test_user_can_have_multiple_non_default_addresses(self):
+        self.create_address(label='Home')
+        self.create_address(label='Work')
+
+        self.assertEqual(
+            Address.objects.filter(user=self.user).count(),
+            2,
+        )
+        self.assertEqual(
+            Address.objects.filter(
+                user=self.user,
+                is_default=True,
+            ).count(),
+            0,
         )
