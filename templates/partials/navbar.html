@@ -40,7 +40,6 @@
                     {% endwith %}
                 </a>
 
-
                 <a href="{% url 'cart:detail' %}" class="nav-link cart-nav-link">
                     {% trans "Cart" %}
 
@@ -50,13 +49,16 @@
                         </span>
                     {% endif %}
                 </a>
-
             </div>
 
             <div class="nav-actions">
                 {% if user.is_authenticated %}
                     <a href="{% url 'accounts:profile' %}" class="nav-link">
                         {% trans "My account" %}
+                    </a>
+
+                    <a href="{% url 'orders:list' %}" class="nav-link">
+                        {% trans "My Orders" %}
                     </a>
 
                     <form method="post" action="{% url 'accounts:logout' %}">

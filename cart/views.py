@@ -1,9 +1,11 @@
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.views import View
 from django.views.generic import FormView, TemplateView
 
 from catalog.models import Product
+from orders.services import create_order
 
 from .cart import Cart
 from .forms import CartAddProductForm, CheckoutForm
@@ -112,7 +114,7 @@ class CartRemoveView(View):
         return redirect('cart:detail')
 
 
-class CheckoutView(FormView):
+class CheckoutView(LoginRequiredMixin, FormView):
     template_name = 'cart/checkout.html'
     form_class = CheckoutForm
 
@@ -147,12 +149,16 @@ class CheckoutView(FormView):
         kwargs['user'] = self.request.user
         return kwargs
 
+
     def form_valid(self, form):
         cart = Cart(self.request)
         items = list(cart)
 
         if not items:
-            messages.warning(self.request, 'Your cart is empty.')
+            messages.warning(
+                self.request,
+                'Your cart is empty.',
+            )
             return redirect('cart:detail')
 
         unavailable_items = [
@@ -168,11 +174,25 @@ class CheckoutView(FormView):
             )
             return redirect('cart:detail')
 
+        try:
+            order = create_order(
+                user=self.request.user,
+                checkout_data=form.cleaned_data,
+                cart_items=items,
+            )
+        except ValueError as error:
+            messages.error(self.request, str(error))
+            return redirect('cart:detail')
+
+        # Clear the cart only after the order is successfully created.
+        cart.clear()
+
         messages.success(
             self.request,
-            'Checkout details validated successfully.',
+            f'Your order #{order.pk} has been placed successfully!',
         )
 
-        return self.render_to_response(
-            self.get_context_data(form=form)
+        return redirect(
+            'orders:detail',
+            pk=order.pk,
         )

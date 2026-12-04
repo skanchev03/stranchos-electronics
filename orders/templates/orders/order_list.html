@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "My Orders" %} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container orders-page">
+
+    <div class="page-heading">
+        <h1>{% trans "My Orders" %}</h1>
+        <p>{% trans "View and track your orders." %}</p>
+    </div>
+
+    {% if orders %}
+        <div class="orders-list">
+            {% for order in orders %}
+                <article class="order-card">
+
+                    <div class="order-card-header">
+                        <div>
+                            <h2>
+                                {% trans "Order" %} #{{ order.pk }}
+                            </h2>
+                            <p>
+                                {{ order.created_at|date:"d M Y, H:i" }}
+                            </p>
+                        </div>
+
+                        <span class="order-status status-{{ order.status }}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </div>
+
+                    <div class="order-card-details">
+                        <div>
+                            <span>{% trans "Items" %}</span>
+                            <strong>{{ order.items.count }}</strong>
+                        </div>
+
+                        <div>
+                            <span>{% trans "Total" %}</span>
+                            <strong>{{ order.total|floatformat:2 }} €</strong>
+                        </div>
+                    </div>
+
+                    <div class="order-card-footer">
+                        <a
+                            href="{% url 'orders:detail' order.pk %}"
+                            class="btn btn-secondary"
+                        >
+                            {% trans "View Order" %}
+                        </a>
+                    </div>
+
+                </article>
+            {% endfor %}
+        </div>
+
+        {% if is_paginated %}
+            <nav class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}">
+                        {% trans "Previous" %}
+                    </a>
+                {% endif %}
+
+                <span>
+                    {% trans "Page" %} {{ page_obj.number }}
+                    {% trans "of" %} {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">
+                        {% trans "Next" %}
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
+
+    {% else %}
+        <div class="orders-empty">
+            <h2>{% trans "You haven't placed any orders yet." %}</h2>
+            <p>{% trans "Your orders will appear here after checkout." %}</p>
+
+            <a
+                href="{% url 'catalog:category_list' %}"
+                class="btn btn-primary"
+            >
+                {% trans "Start Shopping" %}
+            </a>
+        </div>
+    {% endif %}
+
+</section>
+{% endblock %}

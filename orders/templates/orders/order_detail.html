@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Order" %} #{{ order.pk }} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container order-detail-page">
+
+    <div class="page-heading">
+        <a href="{% url 'orders:list' %}" class="order-back-link">
+            &larr; {% trans "Back to My Orders" %}
+        </a>
+
+        <h1>{% trans "Order" %} #{{ order.pk }}</h1>
+
+        <p>
+            {% trans "Placed on" %}
+            {{ order.created_at|date:"d M Y, H:i" }}
+        </p>
+    </div>
+
+    <div class="order-status-panel">
+        <div>
+            <span class="order-status status-{{ order.status }}">
+                {{ order.get_status_display }}
+            </span>
+            <p>{% trans "Current order status" %}</p>
+        </div>
+
+        {% if order.status == 'pending' %}
+            <form
+                method="post"
+                action="{% url 'orders:cancel' order.pk %}"
+                onsubmit="return confirm('{% trans "Are you sure you want to cancel this order?" %}');"
+            >
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">
+                    {% trans "Cancel Order" %}
+                </button>
+            </form>
+        {% endif %}
+    </div>
+
+    <div class="order-detail-layout">
+
+        <div class="order-detail-main">
+
+            <section class="order-section">
+                <h2>{% trans "Ordered Items" %}</h2>
+
+                <div class="order-items">
+                    {% for item in order.items.all %}
+                        <article class="order-item">
+                            <div class="order-item-info">
+                                <h3>{{ item.product_name }}</h3>
+                                <p>
+                                    {% trans "SKU" %}: {{ item.product_sku }}
+                                </p>
+                                <p>
+                                    {{ item.quantity }} ×
+                                    {{ item.price|floatformat:2 }} €
+                                </p>
+                            </div>
+
+                            <strong>
+                                {{ item.total_price|floatformat:2 }} €
+                            </strong>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="order-section">
+                <h2>{% trans "Delivery Details" %}</h2>
+
+                <div class="order-address">
+                    <strong>{{ order.recipient_name }}</strong>
+                    <p>{{ order.phone_number }}</p>
+                    <p>{{ order.address_line_1 }}</p>
+
+                    {% if order.address_line_2 %}
+                        <p>{{ order.address_line_2 }}</p>
+                    {% endif %}
+
+                    <p>{{ order.city }}, {{ order.postal_code }}</p>
+                    <p>{{ order.country }}</p>
+                    <p>{{ order.email }}</p>
+
+                    {% if order.delivery_instructions %}
+                        <p>
+                            <strong>{% trans "Instructions" %}:</strong>
+                            {{ order.delivery_instructions }}
+                        </p>
+                    {% endif %}
+                </div>
+            </section>
+
+        </div>
+
+        <aside class="order-summary">
+            <h2>{% trans "Order Summary" %}</h2>
+
+            <div class="cart-summary-row">
+                <span>{% trans "Subtotal" %}</span>
+                <span>{{ order.subtotal|floatformat:2 }} €</span>
+            </div>
+
+            <div class="cart-summary-row">
+                <span>{% trans "Shipping" %}</span>
+                <span>{{ order.shipping_cost|floatformat:2 }} €</span>
+            </div>
+
+            <div class="cart-summary-total">
+                <span>{% trans "Total" %}</span>
+                <strong>{{ order.total|floatformat:2 }} €</strong>
+            </div>
+        </aside>
+
+    </div>
+
+</section>
+{% endblock %}
