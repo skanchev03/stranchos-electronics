@@ -118,15 +118,6 @@ def create_order(user, checkout_data, cart_items):
 
     OrderItem.objects.bulk_create(order_items)
 
-    def queue_confirmation_email():
-        from .tasks import send_order_confirmation_email
-        send_order_confirmation_email.delay(order.pk)
-
-    transaction.on_commit(
-        queue_confirmation_email,
-        robust=True,
-    )
-
     return order
 
 

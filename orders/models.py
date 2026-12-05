@@ -11,6 +11,7 @@ class Order(models.Model):
         DELIVERED = 'delivered', 'Delivered'
         CANCELLED = 'cancelled', 'Cancelled'
         EXPIRED = 'expired', 'Expired'
+        PAID = 'paid', 'Paid'
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

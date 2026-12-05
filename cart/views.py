@@ -3,12 +3,20 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.views import View
 from django.views.generic import FormView, TemplateView
+from django.urls import reverse
 
 from catalog.models import Product
-from orders.services import create_order
+from orders.services import cancel_order, create_order
+from payments.services import create_checkout_session
+import stripe
 
 from .cart import Cart
 from .forms import CartAddProductForm, CheckoutForm
+
+
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class CartDetailView(TemplateView):
@@ -149,16 +157,12 @@ class CheckoutView(LoginRequiredMixin, FormView):
         kwargs['user'] = self.request.user
         return kwargs
 
-
     def form_valid(self, form):
         cart = Cart(self.request)
         items = list(cart)
 
         if not items:
-            messages.warning(
-                self.request,
-                'Your cart is empty.',
-            )
+            messages.warning(self.request, 'Your cart is empty.')
             return redirect('cart:detail')
 
         unavailable_items = [
@@ -184,15 +188,43 @@ class CheckoutView(LoginRequiredMixin, FormView):
             messages.error(self.request, str(error))
             return redirect('cart:detail')
 
-        # Clear the cart only after the order is successfully created.
+        success_url = (
+                self.request.build_absolute_uri(
+                    reverse('payments:success')
+                )
+                + '?session_id={CHECKOUT_SESSION_ID}'
+        )
+
+        cancel_url = (
+                self.request.build_absolute_uri(
+                    reverse('payments:cancel')
+                )
+                + f'?order_id={order.pk}'
+        )
+
+        try:
+            payment, checkout_url = create_checkout_session(
+                order=order,
+                success_url=success_url,
+                cancel_url=cancel_url,
+            )
+        except (ValueError, stripe.StripeError):
+            logger.exception(
+                'Failed to create Stripe Checkout Session for order %s',
+                order.pk,
+            )
+
+            cancel_order(
+                order_id=order.pk,
+                user=self.request.user,
+            )
+
+            messages.error(
+                self.request,
+                'We could not start your payment. Please try again.',
+            )
+            return redirect('orders:detail', pk=order.pk)
+
+        # 4. Redirect to Stripe.
         cart.clear()
-
-        messages.success(
-            self.request,
-            f'Your order #{order.pk} has been placed successfully!',
-        )
-
-        return redirect(
-            'orders:detail',
-            pk=order.pk,
-        )
+        return redirect(checkout_url)

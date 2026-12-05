@@ -1,9 +1,16 @@
+import logging
+import stripe
+
 from celery import shared_task
 from django.conf import settings
 from django.core.mail import send_mail
 
 from .models import Order
 from .services import expire_order
+from payments.models import Payment
+
+
+logger = logging.getLogger(__name__)
 
 
 @shared_task
@@ -42,6 +49,9 @@ def expire_pending_orders():
 
     expiration_time = timezone.now() - timedelta(minutes=30)
 
+    if settings.STRIPE_SECRET_KEY:
+        stripe.api_key = settings.STRIPE_SECRET_KEY
+
     expired_count = 0
 
     pending_orders = Order.objects.filter(
@@ -50,6 +60,50 @@ def expire_pending_orders():
     ).values_list('pk', flat=True)
 
     for order_id in pending_orders.iterator():
+        payment = (
+            Payment.objects
+            .filter(
+                order_id=order_id,
+                status=Payment.Status.PENDING,
+            )
+            .exclude(stripe_session_id__isnull=True)
+            .exclude(stripe_session_id='')
+            .order_by('-created_at')
+            .first()
+        )
+
+        if payment:
+            if not settings.STRIPE_SECRET_KEY:
+                logger.error(
+                    'Cannot expire order %s: Stripe secret key is missing.',
+                    order_id,
+                )
+                continue
+
+            try:
+                session = stripe.checkout.Session.retrieve(
+                    payment.stripe_session_id,
+                )
+
+                if session.status == 'open':
+                    session = stripe.checkout.Session.expire(
+                        payment.stripe_session_id,
+                    )
+
+                # Never release stock while Stripe could still accept payment.
+                if session.status != 'expired':
+                    continue
+
+                payment.status = Payment.Status.CANCELLED
+                payment.save(update_fields=['status', 'updated_at'])
+
+            except stripe.StripeError:
+                logger.exception(
+                    'Could not expire Stripe session for order %s.',
+                    order_id,
+                )
+                continue
+
         if expire_order(order_id):
             expired_count += 1
 

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h1>Payment submitted</h1>
+    <p>
+        Thank you! Your payment is being verified.
+        Your order status will update once Stripe confirms it.
+    </p>
+    <a href="{% url 'orders:list' %}" class="btn btn-primary">
+        View my orders
+    </a>
+</div>
+{% endblock %}

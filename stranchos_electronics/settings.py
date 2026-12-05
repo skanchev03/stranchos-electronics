@@ -29,7 +29,11 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    'host.docker.internal',
+]
 
 
 # Application definition
@@ -40,6 +44,7 @@ PROJECT_APPS = [
     'catalog.apps.CatalogConfig',
     'inventory.apps.InventoryConfig',
     'orders.apps.OrdersConfig',
+    'payments.apps.PaymentsConfig',
     'reviews.apps.ReviewsConfig',
     'wishlist.apps.WishlistConfig',
 ]
@@ -180,3 +185,9 @@ CELERY_BEAT_SCHEDULE = {
         'schedule': 60.0,
     },
 }
+
+DEFAULT_CURRENCY = 'eur'
+
+STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY', '')
+STRIPE_PUBLISHABLE_KEY = os.getenv('STRIPE_PUBLISHABLE_KEY', '')
+STRIPE_WEBHOOK_SECRET = os.getenv('STRIPE_WEBHOOK_SECRET', '')
