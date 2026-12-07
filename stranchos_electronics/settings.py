@@ -45,6 +45,7 @@ PROJECT_APPS = [
     'inventory.apps.InventoryConfig',
     'orders.apps.OrdersConfig',
     'payments.apps.PaymentsConfig',
+    'promotions.apps.PromotionsConfig',
     'reviews.apps.ReviewsConfig',
     'wishlist.apps.WishlistConfig',
 ]
@@ -61,6 +62,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -130,10 +132,18 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en'
 
+LANGUAGES = [
+    ('en', 'English'),
+    ('bg', 'Български'),
+]
+
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+]
+
 TIME_ZONE = 'Europe/Sofia'
 
 USE_I18N = True
-
 USE_TZ = True
 
 
@@ -183,6 +193,17 @@ CELERY_BEAT_SCHEDULE = {
     'expire-pending-orders-every-minute': {
         'task': 'orders.tasks.expire_pending_orders',
         'schedule': 60.0,
+    },
+}
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': os.getenv(
+            'DJANGO_CACHE_URL',
+            'redis://127.0.0.1:6379/2',
+        ),
+        'TIMEOUT': 60 * 60,
     },
 }
 

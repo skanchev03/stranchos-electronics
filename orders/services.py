@@ -6,6 +6,13 @@ from django.utils import timezone
 from django.utils.translation import get_language
 
 from inventory.services import reserve_stock, release_stock
+from promotions.models import Coupon, CouponUsage
+from promotions.services import (
+    CouponError,
+    calculate_discount,
+    validate_coupon,
+)
+
 from .models import Order, OrderItem
 
 
@@ -46,7 +53,6 @@ def create_order(user, checkout_data, cart_items):
 
     delivery_details = get_delivery_details(user, checkout_data)
 
-    # Reserve stock before creating the order.
     reserve_stock(cart_items)
 
     language = (get_language() or 'en').split('-')[0]
@@ -58,7 +64,6 @@ def create_order(user, checkout_data, cart_items):
         product = item['product']
         quantity = item['quantity']
 
-        # Retrieve the current product price from the database.
         product.refresh_from_db(
             fields=['price', 'sale_price', 'is_active', 'sku'],
         )
@@ -98,7 +103,24 @@ def create_order(user, checkout_data, cart_items):
             )
         )
 
+    coupon = None
+    discount_amount = Decimal('0.00')
+    coupon_code = checkout_data.get('coupon_code', '').strip().upper()
+
+    if coupon_code:
+        try:
+            coupon = Coupon.objects.select_for_update().get(
+                code=coupon_code,
+            )
+        except Coupon.DoesNotExist:
+            raise CouponError('Invalid coupon code.')
+
+        validate_coupon(coupon, user, subtotal)
+
+        discount_amount = calculate_discount(coupon, subtotal)
+
     shipping_cost = Decimal('0.00')
+    total = subtotal - discount_amount + shipping_cost
 
     order = Order.objects.create(
         user=user,
@@ -109,7 +131,10 @@ def create_order(user, checkout_data, cart_items):
         ),
         subtotal=subtotal,
         shipping_cost=shipping_cost,
-        total=subtotal + shipping_cost,
+        discount_amount=discount_amount,
+        total=total,
+        coupon=coupon,
+        coupon_code=coupon.code if coupon else '',
         **delivery_details,
     )
 
@@ -118,15 +143,39 @@ def create_order(user, checkout_data, cart_items):
 
     OrderItem.objects.bulk_create(order_items)
 
+    if coupon:
+        CouponUsage.objects.create(
+            coupon=coupon,
+            user=user,
+            order=order,
+        )
+
+        coupon.usage_count += 1
+        coupon.save(update_fields=['usage_count', 'updated_at'])
+
     return order
+
+
+def release_coupon_usage(order):
+    try:
+        usage = CouponUsage.objects.select_related(
+            'coupon',
+        ).get(order=order)
+    except CouponUsage.DoesNotExist:
+        return
+
+    coupon = Coupon.objects.select_for_update().get(
+        pk=usage.coupon_id,
+    )
+
+    coupon.usage_count = max(0, coupon.usage_count - 1)
+    coupon.save(update_fields=['usage_count', 'updated_at'])
+
+    usage.delete()
 
 
 @transaction.atomic
 def cancel_order(order_id, user):
-    """
-    Cancel a pending order belonging to the given user
-    and release its stock reservations.
-    """
     try:
         order = Order.objects.select_for_update().get(
             pk=order_id,
@@ -139,6 +188,7 @@ def cancel_order(order_id, user):
         raise ValueError('Only pending orders can be cancelled.')
 
     release_stock(order)
+    release_coupon_usage(order)
 
     order.status = Order.Status.CANCELLED
     order.save(update_fields=['status', 'updated_at'])
@@ -164,6 +214,7 @@ def expire_order(order_id):
             return False
 
         release_stock(order)
+        release_coupon_usage(order)
 
         order.status = Order.Status.EXPIRED
         order.save(update_fields=['status', 'updated_at'])

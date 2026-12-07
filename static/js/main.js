@@ -9,3 +9,13 @@ if (menuToggle && navContent) {
         navContent.classList.toggle('active');
     });
 }
+
+const languageSwitcher = document.getElementById('language-switcher');
+
+if (languageSwitcher) {
+    const languageSelect = languageSwitcher.querySelector('select');
+
+    languageSelect.addEventListener('change', () => {
+        languageSwitcher.submit();
+    });
+}

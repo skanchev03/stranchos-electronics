@@ -31,6 +31,16 @@
                 </div>
 
                 <div class="checkout-section">
+                    <h2>{% trans "Discount Code" %}</h2>
+
+                    <div class="form-group">
+                        {{ form.coupon_code.label_tag }}
+                        {{ form.coupon_code }}
+                        {{ form.coupon_code.errors }}
+                    </div>
+                </div>
+
+                <div class="checkout-section">
                     <h2>{% trans "Delivery Address" %}</h2>
 
                     <div class="form-group">
@@ -43,7 +53,7 @@
                         <h3>{% trans "New Delivery Address" %}</h3>
 
                         {% for field in form %}
-                            {% if field.name != 'email' and field.name != 'saved_address' and field.name != 'delivery_instructions' %}
+                            {% if field.name != 'email' and field.name != 'saved_address' and field.name != 'delivery_instructions' and field.name != 'coupon_code' %}
                                 <div class="form-group">
                                     {{ field.label_tag }}
                                     {{ field }}

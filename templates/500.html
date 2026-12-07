@@ -1,10 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% load i18n %}
 
-</body>
-</html>
+{% block title %}
+    {% trans "Server Error" %} | strancho's electronics
+{% endblock %}
+
+{% block content %}
+<section class="container">
+    <div class="page-heading">
+        <h1>500</h1>
+        <h2>{% trans "Something Went Wrong" %}</h2>
+
+        <p>
+            {% trans "We're sorry, but something went wrong on our end. Please try again later." %}
+        </p>
+
+        <a href="{% url 'home' %}" class="btn btn-primary">
+            {% trans "Return to Home" %}
+        </a>
+    </div>
+</section>
+{% endblock %}

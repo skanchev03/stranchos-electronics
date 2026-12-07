@@ -1,0 +1,872 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: stranchos-electronics\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 22:52+0200\n"
+"PO-Revision-Date: 2026-12-07 22:52+0200\n"
+"Last-Translator: \n"
+"Language-Team: Bulgarian\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\accounts\templates\accounts\address_confirm_delete.html:5
+#: .\accounts\templates\accounts\address_confirm_delete.html:12
+msgid "Delete Address"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_confirm_delete.html:15
+msgid "Are you sure you want to delete this address?"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_confirm_delete.html:31
+#: .\reviews\templates\reviews\review_confirm_delete.html:35
+msgid "Confirm Delete"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_confirm_delete.html:36
+#: .\accounts\templates\accounts\address_form.html:64
+#: .\accounts\templates\accounts\profile_edit.html:46
+#: .\reviews\templates\reviews\review_confirm_delete.html:40
+#: .\reviews\templates\reviews\review_form.html:66
+msgid "Cancel"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_form.html:6
+#: .\accounts\templates\accounts\address_form.html:19
+msgid "Edit Address"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_form.html:8
+msgid "Add Address"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_form.html:21
+#: .\accounts\templates\accounts\address_list.html:18
+msgid "Add New Address"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_form.html:56
+msgid "Save Changes"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_form.html:58
+msgid "Save Address"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_list.html:5
+msgid "My Addresses"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_list.html:12
+msgid "My Saved Addresses"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_list.html:13
+msgid "Manage your delivery addresses."
+msgstr ""
+
+#: .\accounts\templates\accounts\address_list.html:31
+msgid "Default Address"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_list.html:53
+msgid "Edit"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_list.html:58
+msgid "Delete"
+msgstr ""
+
+#: .\accounts\templates\accounts\address_list.html:64
+msgid "You haven't saved any addresses yet."
+msgstr ""
+
+#: .\accounts\templates\accounts\login.html:4
+#: .\accounts\templates\accounts\login.html:10
+#: .\accounts\templates\accounts\login.html:25
+#: .\accounts\templates\accounts\password_reset_complete.html:17
+#: .\accounts\templates\accounts\register.html:48
+msgid "Log in"
+msgstr ""
+
+#: .\accounts\templates\accounts\login.html:12
+msgid "Welcome back! Please enter your credentials."
+msgstr ""
+
+#: .\accounts\templates\accounts\login.html:31
+msgid "Don't have an account?"
+msgstr ""
+
+#: .\accounts\templates\accounts\login.html:33
+#: .\templates\partials\navbar.html:110
+msgid "Register"
+msgstr "Регистрация"
+
+#: .\accounts\templates\accounts\login.html:39
+#: .\accounts\templates\accounts\password_reset.html:10
+msgid "Forgot your password?"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_change.html:4
+#: .\accounts\templates\accounts\password_change.html:10
+#: .\accounts\templates\accounts\password_change.html:22
+#: .\accounts\templates\accounts\profile.html:47
+msgid "Change password"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_change.html:13
+msgid "Update your account password."
+msgstr ""
+
+#: .\accounts\templates\accounts\password_change.html:28
+msgid "Back to profile"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_change_done.html:4
+msgid "Password changed"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_change_done.html:10
+msgid "Password changed successfully!"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_change_done.html:13
+msgid "Your account password has been updated."
+msgstr ""
+
+#: .\accounts\templates\accounts\password_change_done.html:17
+msgid "Return to profile"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset.html:4
+#: .\accounts\templates\accounts\password_reset_confirm.html:24
+msgid "Reset password"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset.html:13
+msgid "Enter your email address and we'll send you a reset link."
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset.html:22
+msgid "Send reset link"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset.html:28
+#: .\accounts\templates\accounts\password_reset_done.html:18
+msgid "Back to login"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_complete.html:4
+msgid "Password reset complete"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_complete.html:10
+msgid "Password reset successful!"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_complete.html:13
+msgid "Your password has been changed."
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_confirm.html:4
+#: .\accounts\templates\accounts\password_reset_confirm.html:12
+msgid "Choose a new password"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_confirm.html:15
+msgid "Enter and confirm your new password below."
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_confirm.html:30
+msgid "Invalid reset link"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_confirm.html:33
+msgid "This password reset link is invalid or has expired."
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_confirm.html:37
+msgid "Request a new reset link"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_done.html:4
+msgid "Reset email sent"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_done.html:10
+msgid "Check your email"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_done.html:13
+msgid ""
+"If an account exists with that email address, we've sent instructions to "
+"reset its password."
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_email.html:3
+#, python-format
+msgid "Hello %(username)s,"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_email.html:6
+msgid "We received a request to reset your password."
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_email.html:7
+msgid "Click the link below to choose a new password:"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_email.html:12
+msgid "Reset my password"
+msgstr ""
+
+#: .\accounts\templates\accounts\password_reset_email.html:17
+msgid "If you didn't request this, you can safely ignore this email."
+msgstr ""
+
+#: .\accounts\templates\accounts\profile.html:4
+#: .\accounts\templates\accounts\profile.html:11
+msgid "My Profile"
+msgstr ""
+
+#: .\accounts\templates\accounts\profile.html:13
+#, python-format
+msgid ""
+"\n"
+"                    Welcome, %(first_name)s!\n"
+"                "
+msgstr ""
+
+#: .\accounts\templates\accounts\profile.html:21
+msgid "Username"
+msgstr ""
+
+#: .\accounts\templates\accounts\profile.html:26
+msgid "Email"
+msgstr ""
+
+#: .\accounts\templates\accounts\profile.html:31
+msgid "First name"
+msgstr ""
+
+#: .\accounts\templates\accounts\profile.html:36
+msgid "Last name"
+msgstr ""
+
+#: .\accounts\templates\accounts\profile.html:43
+#: .\accounts\templates\accounts\profile_edit.html:4
+#: .\accounts\templates\accounts\profile_edit.html:10
+msgid "Edit profile"
+msgstr ""
+
+#: .\accounts\templates\accounts\profile.html:53
+msgid "Log out"
+msgstr ""
+
+#: .\accounts\templates\accounts\profile_edit.html:13
+msgid "Update your personal information."
+msgstr ""
+
+#: .\accounts\templates\accounts\profile_edit.html:40
+msgid "Save changes"
+msgstr ""
+
+#: .\accounts\templates\accounts\register.html:4
+#: .\accounts\templates\accounts\register.html:10
+msgid "Create an account"
+msgstr ""
+
+#: .\accounts\templates\accounts\register.html:13
+msgid "Join strancho's electronics and explore our products."
+msgstr ""
+
+#: .\accounts\templates\accounts\register.html:40
+msgid "Create account"
+msgstr ""
+
+#: .\accounts\templates\accounts\register.html:46
+msgid "Already have an account?"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:5
+#: .\cart\templates\cart\cart_detail.html:12
+msgid "Shopping Cart"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:15
+msgid "items in your cart"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:37
+msgid "No image"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:60
+#: .\catalog\templates\catalog\product_comparison.html:83
+#: .\catalog\templates\catalog\product_detail.html:50
+#: .\orders\templates\orders\order_detail.html:59
+msgid "SKU"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:65
+#: .\catalog\templates\catalog\partials\product_card.html:60
+#: .\catalog\templates\catalog\product_detail.html:67
+msgid "In stock"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:71
+#: .\catalog\templates\catalog\partials\product_card.html:64
+#: .\catalog\templates\catalog\product_detail.html:72
+msgid "Out of stock"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:73
+msgid "Only"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:75
+msgid "units currently available"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:80
+msgid "Please update your quantity before checkout."
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:94
+#: .\catalog\templates\catalog\product_detail.html:91
+msgid "Quantity"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:108
+msgid "Update"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:119
+#: .\catalog\templates\catalog\product_comparison.html:48
+msgid "Remove"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:137
+#: .\cart\templates\cart\cart_detail.html:158
+#: .\cart\templates\cart\checkout.html:119
+#: .\orders\templates\orders\order_detail.html:106
+msgid "Subtotal"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:150
+#: .\cart\templates\cart\checkout.html:97
+#: .\orders\templates\orders\order_detail.html:103
+msgid "Order Summary"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:153
+#: .\orders\templates\orders\order_list.html:38
+msgid "Items"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:163
+#: .\cart\templates\cart\checkout.html:124
+#: .\orders\templates\orders\order_detail.html:111
+msgid "Shipping"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:164
+msgid "Calculated at checkout"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:168
+#: .\cart\templates\cart\checkout.html:129
+#: .\orders\templates\orders\order_detail.html:116
+#: .\orders\templates\orders\order_list.html:43
+msgid "Total"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:174
+msgid "Please resolve the stock issues before checkout."
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:183
+#: .\cart\templates\cart\cart_detail.html:187
+msgid "Proceed to Checkout"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:195
+#: .\cart\templates\cart\cart_detail.html:209
+msgid "Continue Shopping"
+msgstr ""
+
+#: .\cart\templates\cart\cart_detail.html:205
+msgid "Your shopping cart is empty."
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:5 .\cart\templates\cart\checkout.html:12
+msgid "Checkout"
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:13
+msgid "Review your order and enter your delivery details."
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:24
+msgid "Contact Information"
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:34
+msgid "Discount Code"
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:44
+msgid "Delivery Address"
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:53
+msgid "New Delivery Address"
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:68
+msgid "Delivery Instructions"
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:84
+msgid "Continue"
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:88
+msgid "Back to Cart"
+msgstr ""
+
+#: .\cart\templates\cart\checkout.html:125
+msgid "Calculated later"
+msgstr ""
+
+#: .\catalog\templates\catalog\category_list.html:4
+#: .\catalog\templates\catalog\category_list.html:9
+msgid "Shop by category"
+msgstr "Пазаруване по категории"
+
+#: .\catalog\templates\catalog\category_list.html:10
+msgid "Explore our range of technology and gaming products."
+msgstr "Разгледайте нашата гама от технологични и гейминг продукти."
+
+#: .\catalog\templates\catalog\category_list.html:30
+msgid "No categories are available yet."
+msgstr ""
+
+#: .\catalog\templates\catalog\partials\product_card.html:8
+msgid "Sale"
+msgstr ""
+
+#: .\catalog\templates\catalog\partials\product_card.html:22
+#: .\catalog\templates\catalog\product_detail.html:32
+msgid "No image available"
+msgstr ""
+
+#: .\catalog\templates\catalog\partials\product_card.html:77
+#: .\templates\partials\navbar.html:38
+msgid "Compare"
+msgstr "Сравнение"
+
+#: .\catalog\templates\catalog\partials\product_card.html:89
+msgid "Remove from wishlist"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:5
+#: .\catalog\templates\catalog\product_comparison.html:12
+msgid "Product comparison"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:13
+msgid "Compare the technical specifications of two products."
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:21
+msgid "Clear comparison"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:29
+msgid "Specification"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:69
+#: .\catalog\templates\catalog\product_list.html:37
+msgid "Brand"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:91
+msgid "Available stock"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:98
+msgid "Unavailable"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:126
+msgid "Select one more product to compare."
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:132
+msgid "No products selected"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:133
+msgid "Choose products from the catalog to compare them."
+msgstr ""
+
+#: .\catalog\templates\catalog\product_comparison.html:135
+msgid "Browse categories"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:8
+msgid "Product details"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:17
+msgid "Back"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:77
+msgid "Stock information unavailable"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:106
+msgid "Add to Cart"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:118
+msgid "View Wishlist"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:128
+msgid "Add to Wishlist"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:135
+msgid "Log in to save this product"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:142
+msgid "Description"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:150
+msgid "Technical specifications"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:167
+#: .\catalog\templates\catalog\product_list.html:156
+msgid "Yes"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:169
+#: .\catalog\templates\catalog\product_list.html:162
+msgid "No"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:177
+msgid "No specifications available."
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:184
+msgid "Customer Reviews"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:194
+msgid "reviews"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:197
+msgid "No reviews yet. Be the first to review this product!"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:206
+#: .\reviews\templates\reviews\review_form.html:19
+msgid "Edit Your Review"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:211
+msgid "Delete Your Review"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:217
+#: .\reviews\templates\reviews\review_form.html:8
+#: .\reviews\templates\reviews\review_form.html:21
+msgid "Write a Review"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:222
+msgid "Log in to write a review"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:248
+msgid "There are no customer reviews to display."
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:257
+msgid "Recommended Products"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:294
+msgid "Recently Viewed Products"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_detail.html:330
+msgid "Product information is unavailable in this language."
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:8
+#: .\templates\partials\navbar.html:30
+msgid "Products"
+msgstr "Продукти"
+
+#: .\catalog\templates\catalog\product_list.html:26
+msgid "Search products"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:32
+msgid "Name, SKU or brand..."
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:39
+msgid "All brands"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:58
+msgid "Minimum price (€)"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:70
+msgid "Maximum price (€)"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:83
+msgid "Sort by"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:86
+msgid "Newest"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:90
+msgid "Price: Low to High"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:94
+msgid "Price: High to Low"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:98
+msgid "Name"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:115
+#: .\catalog\templates\catalog\product_list.html:151
+msgid "All"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:133
+msgid "Minimum"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:141
+msgid "Maximum"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:187
+msgid "Apply filters"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:194
+msgid "Reset"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:204
+msgid "No products found in this category."
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:213
+#: .\orders\templates\orders\order_list.html:65
+msgid "Previous"
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:218
+#, python-format
+msgid ""
+"\n"
+"                    Page %(current)s of %(total)s\n"
+"                "
+msgstr ""
+
+#: .\catalog\templates\catalog\product_list.html:225
+#: .\orders\templates\orders\order_list.html:76
+msgid "Next"
+msgstr ""
+
+#: .\orders\templates\orders\order_detail.html:5
+#: .\orders\templates\orders\order_detail.html:16
+#: .\orders\templates\orders\order_list.html:24
+msgid "Order"
+msgstr ""
+
+#: .\orders\templates\orders\order_detail.html:13
+msgid "Back to My Orders"
+msgstr ""
+
+#: .\orders\templates\orders\order_detail.html:19
+msgid "Placed on"
+msgstr ""
+
+#: .\orders\templates\orders\order_detail.html:29
+msgid "Current order status"
+msgstr ""
+
+#: .\orders\templates\orders\order_detail.html:36
+msgid "Are you sure you want to cancel this order?"
+msgstr ""
+
+#: .\orders\templates\orders\order_detail.html:40
+msgid "Cancel Order"
+msgstr ""
+
+#: .\orders\templates\orders\order_detail.html:51
+msgid "Ordered Items"
+msgstr ""
+
+#: .\orders\templates\orders\order_detail.html:76
+msgid "Delivery Details"
+msgstr ""
+
+#: .\orders\templates\orders\order_detail.html:93
+msgid "Instructions"
+msgstr ""
+
+#: .\orders\templates\orders\order_list.html:5
+#: .\orders\templates\orders\order_list.html:12
+#: .\templates\partials\navbar.html:95
+msgid "My Orders"
+msgstr ""
+
+#: .\orders\templates\orders\order_list.html:13
+msgid "View and track your orders."
+msgstr ""
+
+#: .\orders\templates\orders\order_list.html:53
+msgid "View Order"
+msgstr ""
+
+#: .\orders\templates\orders\order_list.html:70
+msgid "Page"
+msgstr ""
+
+#: .\orders\templates\orders\order_list.html:71
+msgid "of"
+msgstr ""
+
+#: .\orders\templates\orders\order_list.html:84
+msgid "You haven't placed any orders yet."
+msgstr ""
+
+#: .\orders\templates\orders\order_list.html:85
+msgid "Your orders will appear here after checkout."
+msgstr ""
+
+#: .\orders\templates\orders\order_list.html:91
+msgid "Start Shopping"
+msgstr ""
+
+#: .\promotions\models.py:9
+msgid "Percentage"
+msgstr ""
+
+#: .\promotions\models.py:10
+msgid "Fixed amount"
+msgstr ""
+
+#: .\reviews\templates\reviews\review_confirm_delete.html:5
+#: .\reviews\templates\reviews\review_confirm_delete.html:12
+msgid "Delete Review"
+msgstr ""
+
+#: .\reviews\templates\reviews\review_confirm_delete.html:15
+msgid "Are you sure you want to delete your review?"
+msgstr ""
+
+#: .\reviews\templates\reviews\review_confirm_delete.html:26
+msgid "Rating"
+msgstr ""
+
+#: .\reviews\templates\reviews\review_form.html:6
+msgid "Edit Review"
+msgstr ""
+
+#: .\reviews\templates\reviews\review_form.html:58
+msgid "Update Review"
+msgstr ""
+
+#: .\reviews\templates\reviews\review_form.html:60
+msgid "Submit Review"
+msgstr ""
+
+#: .\templates\partials\footer.html:8
+msgid "Your destination for technology and gaming."
+msgstr ""
+
+#: .\templates\partials\footer.html:14
+msgid "All rights reserved."
+msgstr ""
+
+#: .\templates\partials\navbar.html:14
+msgid "Toggle navigation"
+msgstr ""
+
+#: .\templates\partials\navbar.html:26
+msgid "Home"
+msgstr "Начало"
+
+#: .\templates\partials\navbar.html:34
+msgid "Categories"
+msgstr "Категории"
+
+#: .\templates\partials\navbar.html:50
+msgid "Cart"
+msgstr "Количка"
+
+#: .\templates\partials\navbar.html:79
+msgid "Select language"
+msgstr "Изберете език"
+
+#: .\templates\partials\navbar.html:91
+msgid "My account"
+msgstr "Моят акаунт"
+
+#: .\templates\partials\navbar.html:101
+msgid "Logout"
+msgstr "Изход"
+
+#: .\templates\partials\navbar.html:106
+msgid "Login"
+msgstr "Вход"
+
+#: .\wishlist\templates\wishlist\wishlist.html:5
+#: .\wishlist\templates\wishlist\wishlist.html:12
+msgid "My Wishlist"
+msgstr ""
+
+#: .\wishlist\templates\wishlist\wishlist.html:13
+msgid "Your saved products in one place."
+msgstr ""
+
+#: .\wishlist\templates\wishlist\wishlist.html:20
+msgid "Your wishlist is empty."
+msgstr ""
+
+#: .\wishlist\templates\wishlist\wishlist.html:22
+msgid "Browse products"
+msgstr ""

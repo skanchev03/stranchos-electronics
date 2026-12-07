@@ -57,6 +57,25 @@ class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    coupon = models.ForeignKey(
+        'promotions.Coupon',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='orders',
+    )
+
+    coupon_code = models.CharField(
+        max_length=50,
+        blank=True,
+    )
+
+    discount_amount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0,
+    )
+
     class Meta:
         ordering = ['-created_at']
 

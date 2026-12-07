@@ -12,7 +12,6 @@ from orders.models import Order
 
 
 def to_stripe_amount(amount):
-    """Convert a Decimal EUR amount into cents."""
     return int(
         (Decimal(amount) * 100).quantize(
             Decimal('1'),
@@ -22,10 +21,6 @@ def to_stripe_amount(amount):
 
 
 def create_checkout_session(order, success_url, cancel_url):
-    """
-    Create a Stripe Checkout Session for a pending order.
-    """
-
     if order.status != order.Status.PENDING:
         raise ValueError('Only pending orders can be paid.')
 
@@ -45,31 +40,17 @@ def create_checkout_session(order, success_url, cancel_url):
         currency=currency,
     )
 
-    line_items = []
-
-    for item in order.items.all():
-        line_items.append({
-            'price_data': {
-                'currency': currency,
-                'product_data': {
-                    'name': item.product_name,
-                },
-                'unit_amount': to_stripe_amount(item.price),
+    line_items = [{
+        'price_data': {
+            'currency': currency,
+            'product_data': {
+                'name': f'Order #{order.pk}',
+                'description': "strancho's electronics order",
             },
-            'quantity': item.quantity,
-        })
-
-    if order.shipping_cost > Decimal('0.00'):
-        line_items.append({
-            'price_data': {
-                'currency': currency,
-                'product_data': {
-                    'name': 'Shipping',
-                },
-                'unit_amount': to_stripe_amount(order.shipping_cost),
-            },
-            'quantity': 1,
-        })
+            'unit_amount': to_stripe_amount(order.total),
+        },
+        'quantity': 1,
+    }]
 
     try:
         session = stripe.checkout.Session.create(
@@ -134,7 +115,6 @@ def complete_checkout_session(session):
         .get(pk=order_id)
     )
 
-    # Verify that the session belongs to this payment and order.
     if payment.order_id != order.pk:
         raise ValueError('Payment and order do not match.')
 
@@ -150,7 +130,6 @@ def complete_checkout_session(session):
     if session.amount_total != to_stripe_amount(payment.amount):
         raise ValueError('Payment amount does not match.')
 
-    # A repeated notification must not finalize stock again.
     if (
         payment.status == Payment.Status.SUCCEEDED
         and order.status == Order.Status.PAID
@@ -163,7 +142,6 @@ def complete_checkout_session(session):
     if order.status != Order.Status.PENDING:
         raise ValueError('This order is no longer pending.')
 
-    # Finalize stock and update both records in this transaction.
     finalize_stock(order)
 
     payment_intent = session.payment_intent
@@ -187,7 +165,6 @@ def complete_checkout_session(session):
     order.status = Order.Status.PAID
     order.save(update_fields=['status', 'updated_at'])
 
-    # Send the confirmation only after the transaction commits.
     def queue_confirmation_email():
         from orders.tasks import send_order_confirmation_email
         send_order_confirmation_email.delay(order.pk)

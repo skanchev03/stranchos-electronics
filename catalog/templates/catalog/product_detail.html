@@ -252,6 +252,80 @@
 
         </section>
 
+        {% if recommended_products %}
+            <section class="recommended-products-section">
+                <h2>{% trans "Recommended Products" %}</h2>
+
+                <div class="product-grid">
+                    {% for recommended in recommended_products %}
+                        {% with translation=recommended.current_translations.0 %}
+                            {% if translation %}
+                                <article class="product-card">
+                                    <a href="{% url 'catalog:product_detail' slug=translation.slug %}">
+                                        {% with image=recommended.images.all|first %}
+                                            {% if image %}
+                                                <img
+                                                    src="{{ image.image.url }}"
+                                                    alt="{{ image.alt_text|default:translation.name }}"
+                                                >
+                                            {% endif %}
+                                        {% endwith %}
+
+                                        <h3>{{ translation.name }}</h3>
+                                    </a>
+
+                                    <p>
+                                        {% if recommended.sale_price %}
+                                            {{ recommended.sale_price }} €
+                                        {% else %}
+                                            {{ recommended.price }} €
+                                        {% endif %}
+                                    </p>
+                                </article>
+                            {% endif %}
+                        {% endwith %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if recently_viewed_products %}
+            <section class="recently-viewed-section">
+                <h2>{% trans "Recently Viewed Products" %}</h2>
+
+                <div class="product-grid">
+                    {% for viewed in recently_viewed_products %}
+                        {% with translation=viewed.current_translations.0 %}
+                            {% if translation %}
+                                <article class="product-card">
+                                    <a href="{% url 'catalog:product_detail' slug=translation.slug %}">
+                                        {% with image=viewed.images.all|first %}
+                                            {% if image %}
+                                                <img
+                                                    src="{{ image.image.url }}"
+                                                    alt="{{ image.alt_text|default:translation.name }}"
+                                                >
+                                            {% endif %}
+                                        {% endwith %}
+
+                                        <h3>{{ translation.name }}</h3>
+                                    </a>
+
+                                    <p>
+                                        {% if viewed.sale_price %}
+                                            {{ viewed.sale_price }} €
+                                        {% else %}
+                                            {{ viewed.price }} €
+                                        {% endif %}
+                                    </p>
+                                </article>
+                            {% endif %}
+                        {% endwith %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
     {% else %}
         <p>{% trans "Product information is unavailable in this language." %}</p>
     {% endif %}

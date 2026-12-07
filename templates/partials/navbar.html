@@ -3,7 +3,7 @@
 <header class="site-header">
     <nav class="navbar container">
 
-        <a href="/" class="brand">
+        <a href="{% url 'home' %}" class="brand">
             <span class="brand-name">strancho's</span>
             <span class="brand-subtitle">electronics</span>
         </a>
@@ -22,8 +22,14 @@
         <div class="nav-content" id="nav-content">
 
             <div class="nav-links">
-                <a href="/" class="nav-link">{% trans "Home" %}</a>
-                <a href="#" class="nav-link">{% trans "Products" %}</a>
+                <a href="{% url 'home' %}" class="nav-link">
+                    {% trans "Home" %}
+                </a>
+
+                <a href="{% url 'catalog:category_list' %}" class="nav-link">
+                    {% trans "Products" %}
+                </a>
+
                 <a href="{% url 'catalog:category_list' %}" class="nav-link">
                     {% trans "Categories" %}
                 </a>
@@ -52,6 +58,34 @@
             </div>
 
             <div class="nav-actions">
+
+                <form
+                    method="post"
+                    action="{% url 'switch_language' %}"
+                    class="language-switcher"
+                    id="language-switcher"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="next"
+                        id="language-next"
+                        value="{{ request.get_full_path }}"
+                    >
+
+                    {% get_current_language as CURRENT_LANGUAGE %}
+
+                    <select name="language" aria-label="{% trans 'Select language' %}">
+                        <option value="en" {% if CURRENT_LANGUAGE == 'en' %}selected{% endif %}>
+                            English
+                        </option>
+                        <option value="bg" {% if CURRENT_LANGUAGE == 'bg' %}selected{% endif %}>
+                            Български
+                        </option>
+                    </select>
+                </form>
+
                 {% if user.is_authenticated %}
                     <a href="{% url 'accounts:profile' %}" class="nav-link">
                         {% trans "My account" %}
@@ -76,8 +110,8 @@
                         {% trans "Register" %}
                     </a>
                 {% endif %}
-            </div>
 
+            </div>
         </div>
     </nav>
 </header>

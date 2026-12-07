@@ -1,20 +1,22 @@
+import logging
+
+import stripe
+
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse
 from django.views import View
 from django.views.generic import FormView, TemplateView
-from django.urls import reverse
 
 from catalog.models import Product
 from orders.services import cancel_order, create_order
 from payments.services import create_checkout_session
-import stripe
+from promotions.services import CouponError
 
 from .cart import Cart
 from .forms import CartAddProductForm, CheckoutForm
 
-
-import logging
 
 logger = logging.getLogger(__name__)
 
@@ -184,22 +186,25 @@ class CheckoutView(LoginRequiredMixin, FormView):
                 checkout_data=form.cleaned_data,
                 cart_items=items,
             )
+        except CouponError as error:
+            form.add_error('coupon_code', str(error))
+            return self.form_invalid(form)
         except ValueError as error:
             messages.error(self.request, str(error))
             return redirect('cart:detail')
 
         success_url = (
-                self.request.build_absolute_uri(
-                    reverse('payments:success')
-                )
-                + '?session_id={CHECKOUT_SESSION_ID}'
+            self.request.build_absolute_uri(
+                reverse('payments:success')
+            )
+            + '?session_id={CHECKOUT_SESSION_ID}'
         )
 
         cancel_url = (
-                self.request.build_absolute_uri(
-                    reverse('payments:cancel')
-                )
-                + f'?order_id={order.pk}'
+            self.request.build_absolute_uri(
+                reverse('payments:cancel')
+            )
+            + f'?order_id={order.pk}'
         )
 
         try:
@@ -225,6 +230,5 @@ class CheckoutView(LoginRequiredMixin, FormView):
             )
             return redirect('orders:detail', pk=order.pk)
 
-        # 4. Redirect to Stripe.
         cart.clear()
         return redirect(checkout_url)

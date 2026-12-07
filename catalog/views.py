@@ -22,6 +22,10 @@ from .models import (
     ProductTranslation,
     SpecificationTranslation
 )
+from .recommendations import (
+    get_recently_viewed_products,
+    get_recommended_products,
+)
 
 
 class CategoryListView(ListView):
@@ -471,6 +475,7 @@ class ProductDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        language = (get_language() or 'en').split('-')[0]
 
         context['product_translation'] = (
             self.object.current_translations[0]
@@ -504,6 +509,21 @@ class ProductDetailView(DetailView):
             context['user_review'] = reviews.filter(
                 user=self.request.user,
             ).first()
+
+        context['recently_viewed_products'] = (
+            get_recently_viewed_products(
+                self.request,
+                self.object,
+                language,
+            )
+        )
+
+        context['recommended_products'] = (
+            get_recommended_products(
+                self.object,
+                language,
+            )
+        )
 
         return context
 

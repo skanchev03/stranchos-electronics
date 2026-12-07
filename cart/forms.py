@@ -21,6 +21,12 @@ class CheckoutForm(forms.Form):
         label='Email address',
     )
 
+    coupon_code = forms.CharField(
+        max_length=50,
+        required=False,
+        label='Coupon code',
+    )
+
     saved_address = forms.ModelChoiceField(
         queryset=Address.objects.none(),
         required=False,
@@ -78,6 +84,9 @@ class CheckoutForm(forms.Form):
 
             if not self.is_bound:
                 self.fields['email'].initial = user.email
+
+    def clean_coupon_code(self):
+        return self.cleaned_data['coupon_code'].strip().upper()
 
     def clean(self):
         cleaned_data = super().clean()

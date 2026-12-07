@@ -107,6 +107,18 @@
                 <span>{{ order.subtotal|floatformat:2 }} €</span>
             </div>
 
+            {% if order.discount_amount %}
+                <div class="cart-summary-row">
+                    <span>
+                        {% trans "Discount" %}
+                        ({{ order.coupon_code }})
+                    </span>
+                    <span>
+                        -{{ order.discount_amount|floatformat:2 }} €
+                    </span>
+                </div>
+            {% endif %}
+
             <div class="cart-summary-row">
                 <span>{% trans "Shipping" %}</span>
                 <span>{{ order.shipping_cost|floatformat:2 }} €</span>
